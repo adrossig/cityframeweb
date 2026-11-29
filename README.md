@@ -11,13 +11,18 @@ builds.
 
 | Path                                     | Purpose                                                                                                                                                        |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`                             | Public landing page served at `/`.                                                                                                                             |
-| `assets/*`                               | Landing-page images and favicon.                                                                                                                               |
+| `index.html`                             | Public landing page served at `/`. The sample plan and the day section inside it are generated: run `node scripts/build-demo.js` after changing the plan page renderer. |
+| `site.css`                               | The one stylesheet for every page (home, plan page, link page; legal pages add `legal.css`). Lives at the root, not in `assets/`, so it is revalidated on each visit. |
+| `assets/*`                               | Icons and the share image. Cached for a year as immutable: give a changed file a new name.                                                                      |
+| `api/_lib/planView.js`                   | Markup for the plan page and the home page demo. The underscore folder is not deployed as a function.                                                            |
+| `scripts/build-demo.js`                  | Writes the sample plan into `index.html`. `--check` fails if it is out of date. Not deployed.                                                                   |
+| `/get`                                   | Redirect in `vercel.json` for the QR code: Android to Google Play, iPhone and iPad to the App Store, everyone else to `/`. Temporary redirects only.             |
+| `robots.txt`, `sitemap.xml`              | Search engine files. `/s/*` and `/j/*` are noindex by header, never disallowed, so chat previews still work.                                                      |
 | `.well-known/apple-app-site-association` | Lets iOS open `/s/*` and `/j/*` in the app (Universal Links). Must be served over HTTPS, as `application/json`, with **no redirect** and no `.json` extension. |
 | `.well-known/assetlinks.json`            | Same for Android (App Links), verified against the app's signing certificate.                                                                                  |
 | `link.html`                              | What a browser gets for a spot link (`/s/*`) when the app is not installed: tries the custom scheme, copies the link to the clipboard, then sends the visitor to the store. |
 | `api/plan.js`                            | The web plan view: server-renders a plan invite link (`/j/*`) as a page, with a link preview for chat apps. See "Web plan view" below.                          |
-| `tests/`                                 | `node --test tests/*.test.js` — tests for `api/plan.js`, no dependencies. Not deployed (`.vercelignore`).                                                      |
+| `tests/`                                 | `node --test tests/*.test.js` — plan page tests and static checks of every page and `vercel.json`, no dependencies. Run by GitHub Actions on every push. Not deployed (`.vercelignore`). |
 | `vercel.json`                            | Rewrites `/s/:id` onto `link.html` and `/j/:token` onto `api/plan.js`, and pins the content types. Translate to your host's equivalent if you are not on Vercel. |
 
 ## Vercel setup
@@ -56,9 +61,19 @@ read it before (or without) installing.
 - **Privacy.** The page is `noindex` and `no-store`, and sends no referrer.
   The invite token is the only credential, the same one the app uses to join.
   A revoked, expired or unknown token gets a 410 or 404 page with no plan data.
-- **Join.** The button copies the link to the clipboard (the deferred-install
-  hand-off, same contract as `link.html`), tries the custom scheme, then opens
-  the store.
+- **Join.** On a phone the button is a plain link to this platform's store
+  (chosen from the user agent, so it works without script). On click it also
+  copies the invite link (the deferred-install hand-off, same contract as
+  `link.html`). "Already have the app? Open" uses the custom scheme. On a
+  desktop the visitor copies the link instead; iPadOS, which reports itself as
+  a Mac, is corrected by the page script. Cancelled and completed plans offer no
+  join.
+- **Photos.** Spot photos are not shown, on the page or in the link preview:
+  most were bulk imported with no recorded licence. The preview image is
+  `assets/share-shoot-day-v1.jpg`.
+- **Origins.** `SHARE_ORIGIN` (invite links) stays `cityframe-eight.vercel.app`
+  because shipped builds use it. `SITE_ORIGIN` (canonical and share images)
+  can move to a new domain, and follows the deployment URL on previews.
 - **Metrics.** Each render logs a row in `shoot_plan_link_views` with source
   `web` (a person) or `link_preview` (a chat app fetching the card; detected by
   user agent). A HEAD request logs nothing.
