@@ -26,7 +26,8 @@ const SRGB = '/System/Library/ColorSync/Profiles/sRGB Profile.icc';
 // Every capture is a full iPhone 16 Pro screen.
 const RAW_WIDTH = 1206;
 const RAW_HEIGHT = 2622;
-const WIDTHS = [390, 780];
+// 1170 covers 3x phones at the hero's 390 CSS px.
+const WIDTHS = [390, 780, 1170];
 
 // One entry per screenshot slot in index.html. `alt` says what the screen proves.
 const SCREENS = {
@@ -71,8 +72,8 @@ function hash(file) {
 function encode(png, base) {
   const avifTmp = png.replace(/\.png$/, '.avif');
   const webpTmp = png.replace(/\.png$/, '.webp');
-  run('sips', ['-s', 'format', 'avif', '-s', 'formatOptions', '62', png, '--out', avifTmp]);
-  run('cwebp', ['-quiet', '-q', '80', '-m', '6', png, '-o', webpTmp]);
+  run('sips', ['-s', 'format', 'avif', '-s', 'formatOptions', '82', png, '--out', avifTmp]);
+  run('cwebp', ['-quiet', '-q', '90', '-m', '6', png, '-o', webpTmp]);
   const result = {};
   for (const [ext, tmp] of [['avif', avifTmp], ['webp', webpTmp]]) {
     const name = `${base}-${hash(tmp)}.${ext}`;
@@ -105,7 +106,7 @@ const srcset = (list, ext) => list.map(v => `${v[ext]} ${v.width}w`).join(', ');
 function picture(name, full, crop) {
   const screen = SCREENS[name];
   const height = screen.crop ? Math.round(RAW_HEIGHT * screen.crop) : RAW_HEIGHT;
-  const frame = screen.crop ? ` class="shot cropped" style="aspect-ratio: ${RAW_WIDTH} / ${height}"` : ' class="shot"';
+  const frame = screen.crop ? ' class="shot cropped"' : ' class="shot"';
   const sources = [];
   if (crop) {
     sources.push(`<source media="(max-width: 759px)" type="image/avif" srcset="${srcset(crop, 'avif')}" sizes="300px" />`);
