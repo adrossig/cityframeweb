@@ -266,3 +266,13 @@ test('generated and deploy-only files stay out of the deployment', () => {
   for (const entry of ['tests', 'docs', 'scripts', '.github', 'assets/app/raw', 'store-exports']) assert.ok(ignored.includes(entry), entry);
   assert.ok(!ignored.includes('api'), 'api/_lib must deploy with the function');
 });
+
+test('every link-preview image exists and is the current version', () => {
+  const sources = [...PAGES.map(read), read('api/_lib/planView.js')].join('\n');
+  const images = [...sources.matchAll(/\/assets\/share-[a-z-]+-v\d+\.jpg/g)].map(m => m[0]);
+  assert.ok(images.length >= 3);
+  for (const image of new Set(images)) {
+    assert.ok(fs.existsSync(path.join(ROOT, image)), image);
+    assert.match(image, /share-shoot-day-v2\.jpg$/, 'old preview image still referenced: ' + image);
+  }
+});

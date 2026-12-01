@@ -24,7 +24,7 @@ const APP_SCHEME = 'com.aequinovare.cityframe';
 const IOS_STORE_URL = 'https://apps.apple.com/app/id6792087013';
 const ANDROID_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.aequinovare.cityframe';
-const SHARE_IMAGE = SITE_ORIGIN + '/assets/share-shoot-day-v1.jpg';
+const SHARE_IMAGE = SITE_ORIGIN + '/assets/share-shoot-day-v2.jpg';
 // Inter, self-hosted from the app's own font files; base.css declares all weights.
 const FONT_FILE = '/assets/fonts/inter-600-cdff2493.woff2';
 const STYLESHEET = '/base.css';
