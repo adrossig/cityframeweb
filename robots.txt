@@ -1,0 +1,6 @@
+# Shared spot and plan links (/s/*, /j/*) are marked noindex by their own
+# headers. They are not disallowed here, so chat apps can still fetch previews.
+User-agent: *
+Allow: /
+
+Sitemap: https://cityframe-eight.vercel.app/sitemap.xml

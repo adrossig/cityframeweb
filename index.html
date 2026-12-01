@@ -2,2050 +2,406 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CityFrame — Location scouting for photo and film crews</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CityFrame — Your shoot day, in one link</title>
     <meta
       name="description"
-      content="CityFrame helps photographers, filmmakers, and producers scout aesthetic shoot locations, check the production details that decide the day, and turn saved spots into a plan the crew can follow."
+      content="Find photo spots with their golden hour, add them to a shoot plan with times and notes, then send your crew one link. They can read it without the app. Free on iPhone and Android."
     />
-    <meta name="theme-color" content="#0c0d0d" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#f5f6fc" />
+    <meta name="apple-itunes-app" content="app-id=6792087013" />
 
-    <meta property="og:title" content="CityFrame — Scout the shoot, not just the spot" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CityFrame" />
+    <meta property="og:title" content="Your shoot day, in one link" />
     <meta
       property="og:description"
-      content="Find aesthetic shoot locations, check light, access, power and permits, and build a multi-stop shoot plan your crew can follow."
+      content="Spots, times and the golden hour in one plan. Your crew opens it from a link, no app needed."
     />
-    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cityframe-eight.vercel.app/" />
-    <meta property="og:site_name" content="CityFrame" />
-    <meta property="og:image" content="https://cityframe-eight.vercel.app/assets/cityframe-hero.jpg" />
-    <meta property="og:image:alt" content="A pink architectural terrace with geometric stairs at golden hour" />
+    <meta property="og:image" content="https://cityframe-eight.vercel.app/assets/share-shoot-day-v1.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CityFrame: your shoot day, in one link, with a bar showing the golden hours" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="assets/favicon.png" />
     <link rel="canonical" href="https://cityframe-eight.vercel.app/" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
-      />
-    </noscript>
-
-    <link rel="preload" href="assets/cityframe-hero.jpg" as="image" fetchpriority="high" />
-
-    <style>
-      /* ============================================================
-         TOKENS
-         Dark cinematic base. Warm off-white ink, amber signal accent
-         carried over from the original brand mark.
-         Verified contrast vs --bg #0C0D0D: fg 17.4:1 · muted 8.2:1
-         faint 6.1:1 · amber 11.0:1 · teal 8.9:1 · coral 7.1:1
-         All text tokens clear WCAG AA (4.5:1) on both --bg and --bg-raise.
-         ============================================================ */
-      :root {
-        --bg: #0c0d0d;
-        --bg-raise: #141616;
-        --bg-raise-2: #1b1e1d;
-        --fg: #f4f2ed;
-        --muted: #a4a9a6;
-        --faint: #8b918e;
-        --line: rgba(244, 242, 237, 0.13);
-        --line-strong: rgba(244, 242, 237, 0.26);
-        --amber: #f4b860;
-        --coral: #f07a62;
-        --teal: #5cbfb3;
-        --ink: #0c0d0d;
-
-        /* spacing scale — marketing density */
-        --s-1: 4px;
-        --s-2: 8px;
-        --s-3: 12px;
-        --s-4: 16px;
-        --s-5: 24px;
-        --s-6: 32px;
-        --s-7: 48px;
-        --s-8: 64px;
-
-        --radius: 10px;
-        --radius-lg: 16px;
-        --gutter: clamp(20px, 4vw, 40px);
-        --maxw: 1200px;
-        --section-y: clamp(72px, 9vw, 128px);
-        --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        -webkit-text-size-adjust: 100%;
-      }
-
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--fg);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-          BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 16px;
-        line-height: 1.5;
-        font-feature-settings: "cv11", "ss01";
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
-
-      a {
-        color: inherit;
-      }
-
-      ::selection {
-        background: var(--amber);
-        color: var(--ink);
-      }
-
-      :focus-visible {
-        outline: 2px solid var(--amber);
-        outline-offset: 3px;
-        border-radius: 4px;
-      }
-
-      .skip-link {
-        position: absolute;
-        left: var(--s-4);
-        top: -100px;
-        z-index: 100;
-        background: var(--amber);
-        color: var(--ink);
-        padding: var(--s-3) var(--s-4);
-        border-radius: var(--radius);
-        font-weight: 700;
-        text-decoration: none;
-        transition: top 0.2s var(--ease);
-      }
-
-      .skip-link:focus {
-        top: var(--s-4);
-      }
-
-      .container {
-        width: 100%;
-        max-width: var(--maxw);
-        margin-inline: auto;
-        padding-inline: var(--gutter);
-      }
-
-      section {
-        padding-block: var(--section-y);
-      }
-
-      /* ---------- Type scale ---------- */
-      .display {
-        margin: 0;
-        font-size: clamp(2.75rem, 7.2vw, 5.25rem);
-        line-height: 0.98;
-        letter-spacing: -0.035em;
-        font-weight: 800;
-        text-wrap: balance;
-      }
-
-      h2 {
-        margin: 0;
-        font-size: clamp(2rem, 4vw, 3rem);
-        line-height: 1.06;
-        letter-spacing: -0.028em;
-        font-weight: 700;
-        text-wrap: balance;
-      }
-
-      h3 {
-        margin: 0;
-        font-size: 1.25rem;
-        line-height: 1.25;
-        letter-spacing: -0.015em;
-        font-weight: 650;
-      }
-
-      .serif {
-        font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
-        font-style: italic;
-        font-weight: 400;
-        letter-spacing: -0.01em;
-      }
-
-      .lede {
-        margin: 0;
-        color: var(--muted);
-        font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-        line-height: 1.55;
-        text-wrap: pretty;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--s-2);
-        margin: 0;
-        color: var(--amber);
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: currentColor;
-        flex: none;
-      }
-
-      /* ---------- Buttons ---------- */
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--s-2);
-        min-height: 48px;
-        padding: var(--s-3) var(--s-5);
-        border: 1px solid transparent;
-        border-radius: var(--radius);
-        font-size: 0.9375rem;
-        font-weight: 650;
-        letter-spacing: -0.01em;
-        text-decoration: none;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: background-color 0.2s var(--ease),
-          border-color 0.2s var(--ease), color 0.2s var(--ease),
-          transform 0.2s var(--ease);
-      }
-
-      .button svg {
-        flex: none;
-        transition: transform 0.25s var(--ease);
-      }
-
-      .button.primary {
-        background: var(--amber);
-        color: var(--ink);
-      }
-
-      .button.primary:hover,
-      .button.primary:focus-visible {
-        background: #ffcf85;
-        transform: translateY(-2px);
-      }
-
-      .button.primary:hover svg {
-        transform: translateX(3px);
-      }
-
-      .button.ghost {
-        border-color: var(--line-strong);
-        color: var(--fg);
-      }
-
-      .button.ghost:hover,
-      .button.ghost:focus-visible {
-        border-color: var(--fg);
-        background: rgba(244, 242, 237, 0.06);
-        transform: translateY(-2px);
-      }
-
-      .button:active {
-        transform: translateY(0) scale(0.985);
-      }
-
-      .button.sm {
-        min-height: 40px;
-        padding: var(--s-2) var(--s-4);
-        font-size: 0.875rem;
-      }
-
-      /* ============================================================
-         HEADER
-         ============================================================ */
-      .topbar {
-        position: fixed;
-        inset: 0 0 auto;
-        z-index: 50;
-        transition: background-color 0.3s var(--ease),
-          border-color 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
-        border-bottom: 1px solid transparent;
-      }
-
-      .topbar[data-stuck="true"] {
-        background: rgba(12, 13, 13, 0.78);
-        backdrop-filter: blur(14px) saturate(1.4);
-        -webkit-backdrop-filter: blur(14px) saturate(1.4);
-        border-bottom-color: var(--line);
-      }
-
-      .topbar-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--s-5);
-        height: 68px;
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--s-3);
-        font-weight: 700;
-        font-size: 1.0625rem;
-        letter-spacing: -0.02em;
-        text-decoration: none;
-      }
-
-      /* Viewfinder bracket mark — the recurring brand device */
-      .brand-mark {
-        position: relative;
-        width: 26px;
-        height: 26px;
-        flex: none;
-        color: var(--fg);
-      }
-
-      .brand-mark::before,
-      .brand-mark::after {
-        content: "";
-        position: absolute;
-        width: 10px;
-        height: 10px;
-        border: 2px solid currentColor;
-      }
-
-      .brand-mark::before {
-        top: 0;
-        left: 0;
-        border-right: 0;
-        border-bottom: 0;
-      }
-
-      .brand-mark::after {
-        right: 0;
-        bottom: 0;
-        border-left: 0;
-        border-top: 0;
-      }
-
-      .brand-dot {
-        position: absolute;
-        inset: 0;
-        margin: auto;
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--amber);
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        gap: var(--s-6);
-        font-size: 0.9375rem;
-      }
-
-      .nav a {
-        position: relative;
-        color: var(--muted);
-        text-decoration: none;
-        padding-block: var(--s-2);
-        transition: color 0.2s var(--ease);
-      }
-
-      .nav a::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: 2px;
-        width: 100%;
-        height: 1px;
-        background: currentColor;
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.28s var(--ease);
-      }
-
-      .nav a:hover,
-      .nav a:focus-visible {
-        color: var(--fg);
-      }
-
-      .nav a:hover::after,
-      .nav a:focus-visible::after {
-        transform: scaleX(1);
-      }
-
-      .topbar-cta {
-        display: flex;
-        align-items: center;
-        gap: var(--s-4);
-      }
-
-      /* ============================================================
-         HERO
-         ============================================================ */
-      .hero {
-        position: relative;
-        isolation: isolate;
-        display: flex;
-        align-items: flex-end;
-        min-height: min(92svh, 900px);
-        padding-block: 140px var(--s-8);
-        overflow: hidden;
-      }
-
-      .hero-bg {
-        position: absolute;
-        inset: 0;
-        z-index: -2;
-      }
-
-      .hero-bg img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: 62% center;
-      }
-
-      .hero-scrim {
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: linear-gradient(
-            100deg,
-            rgba(12, 13, 13, 0.93) 0%,
-            rgba(12, 13, 13, 0.82) 34%,
-            rgba(12, 13, 13, 0.34) 68%,
-            rgba(12, 13, 13, 0.18) 100%
-          ),
-          linear-gradient(
-            to top,
-            var(--bg) 0%,
-            rgba(12, 13, 13, 0.55) 18%,
-            rgba(12, 13, 13, 0) 52%
-          );
-      }
-
-      .hero-inner {
-        position: relative;
-        width: 100%;
-      }
-
-      /* Viewfinder brackets framing the headline */
-      .framed {
-        position: relative;
-        display: inline-block;
-        padding: clamp(18px, 2.4vw, 30px) 0 clamp(18px, 2.4vw, 30px)
-          clamp(20px, 2.6vw, 34px);
-        margin-left: clamp(-20px, -2.6vw, -34px);
-      }
-
-      .framed::before,
-      .framed::after {
-        content: "";
-        position: absolute;
-        width: clamp(22px, 2.6vw, 34px);
-        height: clamp(22px, 2.6vw, 34px);
-        border: 2px solid var(--amber);
-        opacity: 0.85;
-      }
-
-      .framed::before {
-        top: 0;
-        left: 0;
-        border-right: 0;
-        border-bottom: 0;
-      }
-
-      .framed::after {
-        bottom: 0;
-        left: 0;
-        border-right: 0;
-        border-top: 0;
-      }
-
-      .hero h1 {
-        max-width: 15ch;
-      }
-
-      .hero .lede {
-        max-width: 54ch;
-        margin-top: var(--s-5);
-        color: rgba(244, 242, 237, 0.86);
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--s-3);
-        margin-top: var(--s-7);
-      }
-
-      .hero-note {
-        display: flex;
-        align-items: center;
-        gap: var(--s-2);
-        margin: var(--s-5) 0 0;
-        color: var(--faint);
-        font-size: 0.875rem;
-      }
-
-      .hero-note svg {
-        flex: none;
-        color: var(--muted);
-      }
-
-      /* ============================================================
-         CAPABILITY STRIP
-         ============================================================ */
-      .capabilities {
-        border-block: 1px solid var(--line);
-        background: var(--bg-raise);
-        padding-block: 0;
-      }
-
-      .capability-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .capability {
-        display: grid;
-        gap: var(--s-3);
-        padding: var(--s-7) var(--s-6) var(--s-7) 0;
-        border-left: 1px solid var(--line);
-        padding-left: var(--s-6);
-      }
-
-      .capability:first-child {
-        border-left: 0;
-        padding-left: 0;
-      }
-
-      .capability-icon {
-        display: grid;
-        place-items: center;
-        width: 38px;
-        height: 38px;
-        border-radius: var(--radius);
-        border: 1px solid var(--line);
-        background: rgba(244, 242, 237, 0.04);
-        color: var(--amber);
-      }
-
-      .capability strong {
-        display: block;
-        font-size: 1.0625rem;
-        font-weight: 650;
-        letter-spacing: -0.015em;
-      }
-
-      .capability p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9375rem;
-        text-wrap: pretty;
-      }
-
-      /* ============================================================
-         SECTION HEADS
-         ============================================================ */
-      .section-head {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
-        gap: clamp(24px, 5vw, 72px);
-        align-items: end;
-        margin-bottom: var(--s-8);
-      }
-
-      .section-head .eyebrow {
-        margin-bottom: var(--s-4);
-      }
-
-      /* ============================================================
-         PROBLEM / STORY
-         ============================================================ */
-      .story {
-        background: var(--bg);
-      }
-
-      .story-quote {
-        max-width: 20ch;
-        font-size: clamp(2.25rem, 5.2vw, 4rem);
-        line-height: 1.05;
-        letter-spacing: -0.03em;
-      }
-
-      .story-quote em {
-        color: var(--amber);
-      }
-
-      .story-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-        gap: clamp(32px, 6vw, 88px);
-        align-items: center;
-      }
-
-      .story-body {
-        display: grid;
-        gap: var(--s-5);
-      }
-
-      .story-body p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 1.0625rem;
-        text-wrap: pretty;
-      }
-
-      /* ============================================================
-         SPOT CARD — a concrete illustration of what the app shows
-         ============================================================ */
-      .spot-card {
-        position: relative;
-        border: 1px solid var(--line);
-        border-radius: var(--radius-lg);
-        background: var(--bg-raise);
-        overflow: hidden;
-        box-shadow: 0 24px 70px -30px rgba(0, 0, 0, 0.9);
-      }
-
-      .spot-media {
-        position: relative;
-        aspect-ratio: 4 / 3;
-      }
-
-      .spot-media img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .spot-media::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          to top,
-          rgba(12, 13, 13, 0.85),
-          rgba(12, 13, 13, 0) 55%
-        );
-      }
-
-      .spot-tag {
-        position: absolute;
-        z-index: 2;
-        top: var(--s-4);
-        left: var(--s-4);
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 10px;
-        border-radius: 999px;
-        background: rgba(12, 13, 13, 0.72);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1px solid var(--line-strong);
-        color: var(--fg);
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-      }
-
-      .spot-tag svg {
-        color: var(--amber);
-      }
-
-      .spot-title {
-        position: absolute;
-        z-index: 2;
-        left: var(--s-5);
-        right: var(--s-5);
-        bottom: var(--s-4);
-      }
-
-      .spot-title strong {
-        display: block;
-        font-size: 1.125rem;
-        font-weight: 650;
-        letter-spacing: -0.015em;
-      }
-
-      .spot-title span {
-        color: rgba(244, 242, 237, 0.72);
-        font-size: 0.875rem;
-      }
-
-      .spot-facts {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1px;
-        background: var(--line);
-        border-top: 1px solid var(--line);
-      }
-
-      .fact {
-        display: flex;
-        align-items: center;
-        gap: var(--s-3);
-        padding: var(--s-4) var(--s-5);
-        background: var(--bg-raise);
-        font-size: 0.875rem;
-      }
-
-      .fact svg {
-        flex: none;
-        color: var(--faint);
-      }
-
-      .fact span {
-        color: var(--muted);
-      }
-
-      .fact b {
-        display: block;
-        color: var(--fg);
-        font-weight: 600;
-        font-size: 0.9375rem;
-      }
-
-      .fact.ok svg {
-        color: var(--teal);
-      }
-
-      .fact.warn svg {
-        color: var(--coral);
-      }
-
-      /* ============================================================
-         FEATURE LIST
-         ============================================================ */
-      .feature-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
-        gap: clamp(32px, 6vw, 80px);
-        align-items: center;
-      }
-
-      .feature-media {
-        position: relative;
-        aspect-ratio: 4 / 5;
-        border-radius: var(--radius-lg);
-        overflow: hidden;
-        background: var(--bg-raise);
-      }
-
-      .feature-media img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .feature-copy {
-        display: grid;
-        gap: var(--s-6);
-      }
-
-      .feature-list {
-        display: grid;
-        gap: var(--s-2);
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .feature-list li {
-        display: grid;
-        grid-template-columns: 40px minmax(0, 1fr);
-        gap: var(--s-4);
-        align-items: start;
-        padding: var(--s-5);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--bg-raise);
-        transition: border-color 0.25s var(--ease),
-          background-color 0.25s var(--ease), transform 0.25s var(--ease);
-      }
-
-      .feature-list li:hover {
-        border-color: var(--line-strong);
-        background: var(--bg-raise-2);
-        transform: translateX(4px);
-      }
-
-      .feature-icon {
-        display: grid;
-        place-items: center;
-        width: 40px;
-        height: 40px;
-        border-radius: var(--radius);
-        background: rgba(244, 184, 96, 0.12);
-        color: var(--amber);
-      }
-
-      .feature-list strong {
-        display: block;
-        margin-bottom: var(--s-1);
-        font-size: 1.0625rem;
-        font-weight: 650;
-        letter-spacing: -0.015em;
-      }
-
-      .feature-list p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9375rem;
-        text-wrap: pretty;
-      }
-
-      /* ============================================================
-         WORKFLOW
-         ============================================================ */
-      .workflow {
-        border-block: 1px solid var(--line);
-        background: var(--bg-raise);
-      }
-
-      .steps {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--s-4);
-        counter-reset: step;
-      }
-
-      .step {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        gap: var(--s-5);
-        padding: var(--s-6);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-lg);
-        background: var(--bg);
-        overflow: hidden;
-        transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
-      }
-
-      .step::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background: linear-gradient(90deg, var(--amber), transparent);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.45s var(--ease);
-      }
-
-      .step:hover {
-        border-color: var(--line-strong);
-        transform: translateY(-4px);
-      }
-
-      .step:hover::before {
-        transform: scaleX(1);
-      }
-
-      .step-number {
-        display: flex;
-        align-items: center;
-        gap: var(--s-3);
-        color: var(--amber);
-        font-size: 0.8125rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-      }
-
-      .step-number::after {
-        content: "";
-        flex: 1;
-        height: 1px;
-        background: var(--line);
-      }
-
-      .step p {
-        margin: var(--s-3) 0 0;
-        color: var(--muted);
-        font-size: 0.9375rem;
-        text-wrap: pretty;
-      }
-
-      .step-body {
-        margin-top: auto;
-      }
-
-      /* ============================================================
-         GALLERY
-         ============================================================ */
-      .gallery {
-        display: grid;
-        grid-template-columns: 1.18fr 0.82fr;
-        gap: var(--s-4);
-      }
-
-      .shot {
-        position: relative;
-        border-radius: var(--radius-lg);
-        overflow: hidden;
-        background: var(--bg-raise);
-      }
-
-      .shot img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.7s var(--ease);
-      }
-
-      .shot:hover img {
-        transform: scale(1.04);
-      }
-
-      .shot::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          to top,
-          rgba(12, 13, 13, 0.8),
-          rgba(12, 13, 13, 0) 50%
-        );
-        pointer-events: none;
-      }
-
-      .shot figcaption {
-        position: absolute;
-        z-index: 2;
-        left: var(--s-5);
-        right: var(--s-5);
-        bottom: var(--s-5);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--s-2) var(--s-3);
-        font-size: 0.875rem;
-      }
-
-      .shot figcaption strong {
-        font-weight: 650;
-        letter-spacing: -0.01em;
-      }
-
-      .shot figcaption span {
-        color: rgba(244, 242, 237, 0.68);
-      }
-
-      .shot.large {
-        aspect-ratio: 4 / 5;
-      }
-
-      .shot-stack {
-        display: grid;
-        gap: var(--s-4);
-      }
-
-      .shot.small {
-        aspect-ratio: 16 / 11;
-      }
-
-      /* ============================================================
-         SHARED LINKS
-         ============================================================ */
-      .link-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--s-4);
-      }
-
-      .link-card {
-        display: grid;
-        gap: var(--s-4);
-        padding: var(--s-6);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-lg);
-        background: var(--bg-raise);
-      }
-
-      .link-card code {
-        display: block;
-        color: var(--amber);
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-        font-size: 0.9375rem;
-        overflow-wrap: anywhere;
-      }
-
-      .link-card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9375rem;
-        text-wrap: pretty;
-      }
-
-      /* ============================================================
-         FINAL CTA
-         ============================================================ */
-      .cta {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-        border-top: 1px solid var(--line);
-      }
-
-      .cta-bg {
-        position: absolute;
-        inset: 0;
-        z-index: -2;
-      }
-
-      .cta-bg img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 35%;
-      }
-
-      .cta-scrim {
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: linear-gradient(
-          to right,
-          rgba(12, 13, 13, 0.96) 0%,
-          rgba(12, 13, 13, 0.88) 45%,
-          rgba(12, 13, 13, 0.55) 100%
-        );
-      }
-
-      .cta-inner {
-        display: grid;
-        gap: var(--s-6);
-        max-width: 62ch;
-      }
-
-      .cta-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--s-3);
-      }
-
-      /* ============================================================
-         FOOTER
-         ============================================================ */
-      footer {
-        border-top: 1px solid var(--line);
-        padding-block: var(--s-7);
-        color: var(--muted);
-        font-size: 0.9375rem;
-      }
-
-      .footer-row {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: var(--s-5);
-      }
-
-      .footer-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--s-6);
-      }
-
-      .footer-links a {
-        color: var(--muted);
-        text-decoration: none;
-        transition: color 0.2s var(--ease);
-      }
-
-      .footer-links a:hover,
-      .footer-links a:focus-visible {
-        color: var(--fg);
-      }
-
-      /* ============================================================
-         MOBILE STICKY CTA
-         ============================================================ */
-      .mobile-cta {
-        position: fixed;
-        z-index: 45;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        display: none;
-        padding: var(--s-3) var(--gutter);
-        padding-bottom: calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
-        background: rgba(12, 13, 13, 0.9);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border-top: 1px solid var(--line);
-        transform: translateY(110%);
-        transition: transform 0.35s var(--ease);
-      }
-
-      .mobile-cta[data-visible="true"] {
-        transform: translateY(0);
-      }
-
-      .mobile-cta .button {
-        width: 100%;
-      }
-
-      /* ============================================================
-         SCROLL REVEAL
-         ============================================================ */
-      .reveal {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
-      }
-
-      .reveal[data-shown="true"] {
-        opacity: 1;
-        transform: none;
-      }
-
-      .reveal-group > * {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
-      }
-
-      .reveal-group[data-shown="true"] > * {
-        opacity: 1;
-        transform: none;
-      }
-
-      .reveal-group[data-shown="true"] > *:nth-child(2) {
-        transition-delay: 70ms;
-      }
-
-      .reveal-group[data-shown="true"] > *:nth-child(3) {
-        transition-delay: 140ms;
-      }
-
-      .reveal-group[data-shown="true"] > *:nth-child(4) {
-        transition-delay: 210ms;
-      }
-
-      /* ============================================================
-         RESPONSIVE
-         ============================================================ */
-      @media (max-width: 1024px) {
-        .story-grid,
-        .feature-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .feature-media {
-          aspect-ratio: 16 / 10;
-        }
-
-        .story-quote {
-          max-width: 100%;
-        }
-      }
-
-      @media (max-width: 860px) {
-        .nav {
-          display: none;
-        }
-
-        .section-head {
-          grid-template-columns: 1fr;
-          align-items: start;
-          gap: var(--s-5);
-        }
-
-        .capability-grid,
-        .steps,
-        .link-grid,
-        .gallery {
-          grid-template-columns: 1fr;
-        }
-
-        .capability {
-          border-left: 0;
-          border-top: 1px solid var(--line);
-          padding: var(--s-6) 0;
-        }
-
-        .capability:first-child {
-          border-top: 0;
-        }
-
-        .gallery {
-          gap: var(--s-3);
-        }
-
-        .shot.large {
-          aspect-ratio: 4 / 3;
-        }
-
-        .shot-stack {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: var(--s-3);
-        }
-
-        .shot.small {
-          aspect-ratio: 3 / 4;
-        }
-
-        .hero {
-          min-height: min(94svh, 780px);
-          padding-block: 120px var(--s-7);
-        }
-
-        .mobile-cta {
-          display: block;
-        }
-
-        body {
-          padding-bottom: 0;
-        }
-      }
-
-      @media (max-width: 560px) {
-        .topbar-cta .button {
-          display: none;
-        }
-
-        .hero-actions {
-          flex-direction: column;
-          align-items: stretch;
-        }
-
-        .hero-actions .button {
-          width: 100%;
-        }
-
-        .spot-facts {
-          grid-template-columns: 1fr;
-        }
-
-        .shot figcaption {
-          left: var(--s-4);
-          right: var(--s-4);
-          bottom: var(--s-4);
-        }
-
-        .feature-list li {
-          padding: var(--s-4);
-        }
-
-        .cta-scrim {
-          background: linear-gradient(
-            to right,
-            rgba(12, 13, 13, 0.95),
-            rgba(12, 13, 13, 0.9)
-          );
-        }
-      }
-
-      /* ============================================================
-         REDUCED MOTION
-         ============================================================ */
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-
-        .reveal,
-        .reveal-group > * {
-          opacity: 1;
-          transform: none;
-        }
-      }
-    </style>
+    <link rel="icon" href="/assets/icon-cityframe-v2-64.png" />
+    <link rel="apple-touch-icon" href="/assets/icon-cityframe-v2-180.png" />
+
+    <link rel="preload" href="/assets/fonts/inter-600-cdff2493.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- preload:start --><link rel="preload" as="image" type="image/avif" media="(min-width: 760px)" imagesrcset="/assets/app/plan-390-47528b21.avif 390w, /assets/app/plan-780-0ff7fb0a.avif 780w" imagesizes="340px" /><!-- preload:end -->
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="/home.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "CityFrame",
+        "operatingSystem": "iOS, Android",
+        "applicationCategory": "MultimediaApplication",
+        "description": "Shoot planning for photo and video crews: spots with their golden hour, stops and times in one plan, shared with one link.",
+        "url": "https://cityframe-eight.vercel.app/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "sameAs": [
+          "https://apps.apple.com/app/id6792087013",
+          "https://play.google.com/store/apps/details?id=com.aequinovare.cityframe"
+        ]
+      }
+    </script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </head>
 
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="topbar" id="topbar">
-      <div class="container topbar-row">
-        <a class="brand" href="./" aria-label="CityFrame home">
-          <span class="brand-mark" aria-hidden="true">
-            <span class="brand-dot"></span>
-          </span>
-          <span>CityFrame</span>
-        </a>
-
-        <nav class="nav" aria-label="Page sections">
-          <a href="#discover">Discover</a>
-          <a href="#workflow">Workflow</a>
-          <a href="#locations">Locations</a>
-          <a href="#links">Shared links</a>
-        </nav>
-
-        <div class="topbar-cta">
-          <a class="button primary sm" href="#launch" data-store-link
-            >Get the app</a
-          >
+    <header class="site-header">
+      <div class="container">
+        <div class="header-pill">
+          <a class="brand" href="/" aria-label="CityFrame home"><span class="brand-mark" aria-hidden="true"></span>CityFrame</a>
+          <nav class="site-nav" aria-label="Main">
+            <a href="#how">How it works</a>
+            <a href="#spots">Spots</a>
+            <a href="#questions">Questions</a>
+          </nav>
+          <a class="button small" href="#get" data-get-app data-track="header">Get the app</a>
         </div>
       </div>
     </header>
 
-    <div id="scroll-sentinel" aria-hidden="true"></div>
-
     <main id="main">
-      <!-- ============================ HERO ============================ -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-bg" aria-hidden="true">
-          <img
-            src="assets/cityframe-hero.jpg"
-            alt=""
-            width="1321"
-            height="1800"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </div>
-        <div class="hero-scrim" aria-hidden="true"></div>
-
-        <div class="container hero-inner">
-          <p class="eyebrow">Location scouting for photo &amp; film crews</p>
-
-          <div class="framed">
-            <h1 class="display" id="hero-title">
-              Scout the shoot,<br />not just
-              <span class="serif">the spot.</span>
-            </h1>
-          </div>
-
-          <p class="lede">
-            CityFrame finds locations worth shooting, then tells you what the day
-            actually costs you — light, access, power, parking, permits — and
-            turns the keepers into a plan your crew can follow.
-          </p>
-
-          <div class="hero-actions">
-            <a class="button primary" href="#launch" data-store-link>
-              Get the app
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-            <a class="button ghost" href="#workflow">See how it works</a>
-          </div>
-
-          <p class="hero-note">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="5" y="2" width="14" height="20" rx="2.5" />
-              <path d="M11 18h2" />
-            </svg>
-            Free on iOS and Android.
-          </p>
-        </div>
-      </section>
-
-      <!-- ======================= CAPABILITY STRIP ======================= -->
-      <aside class="capabilities" aria-label="What CityFrame does">
-        <div class="container capability-grid reveal-group">
-          <div class="capability">
-            <span class="capability-icon" aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-            </span>
-            <div>
-              <strong>Scout</strong>
-              <p>
-                Browse photo spots and film locations by city, vibe, lighting, or
-                what is near you right now.
-              </p>
-            </div>
-          </div>
-
-          <div class="capability">
-            <span class="capability-icon" aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 3 4 6.5v5c0 4.6 3.2 8.4 8 9.5 4.8-1.1 8-4.9 8-9.5v-5Z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </span>
-            <div>
-              <strong>Check</strong>
-              <p>
-                Review light windows, access, power, parking, restrooms, and
-                permit notes before anyone rolls.
-              </p>
-            </div>
-          </div>
-
-          <div class="capability">
-            <span class="capability-icon" aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="6" cy="19" r="3" />
-                <circle cx="18" cy="5" r="3" />
-                <path d="M9 19h4a5 5 0 0 0 0-10H11a5 5 0 0 1 0-10h1" />
-              </svg>
-            </span>
-            <div>
-              <strong>Plan</strong>
-              <p>
-                Turn saved spots into a multi-stop shoot schedule with timings,
-                status, and links the crew can open.
-              </p>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      <!-- ========================== STORY ========================== -->
-      <section class="story" id="discover" aria-labelledby="story-title">
         <div class="container">
-          <div class="story-grid">
-            <div class="story-body reveal">
-              <p class="eyebrow">The problem</p>
-              <h2 class="story-quote" id="story-title">
-                A map pin never told anyone <em>where the power outlet is.</em>
-              </h2>
-              <p>
-                Scouting falls apart between the moodboard and the call sheet.
-                The location looked perfect in someone's saved folder — then the
-                gate is locked, the light is gone by four, and there is nowhere
-                to park the van.
-              </p>
-              <p>
-                CityFrame keeps the visual reference and the production reality
-                in the same record, so the decision you make at your desk still
-                holds on the day.
-              </p>
+          <div class="hero-copy">
+            <h1 id="hero-title">Your shoot day, in one link.</h1>
+            <p class="lede">
+              Find the spots, set the times, send your crew one link. They see every
+              stop and the golden hour, even without the app.
+            </p>
+            <div class="badges">
+              <a class="badge apple" data-store="ios" href="https://apps.apple.com/app/id6792087013" rel="noreferrer"
+                ><img src="/assets/badges/app-store-a26fc5b3.svg" width="144" height="48" alt="Download on the App Store"
+              /></a>
+              <a class="badge google" data-store="android" href="https://play.google.com/store/apps/details?id=com.aequinovare.cityframe&amp;referrer=utm_source%3Dcityframe_web%26utm_medium%3Dhome" rel="noreferrer"
+                ><img src="/assets/badges/google-play-f72611e2.png" width="184" height="71" alt="Get it on Google Play"
+              /></a>
             </div>
+            <p class="terms-line">Free: 1 shoot plan, up to 2 crew. Account required.</p>
+            <div class="qr">
+              <!-- qr:start --><svg viewBox="-3 -3 37 37" role="img" aria-label="QR code for the CityFrame download page" shape-rendering="crispEdges"><path fill="#0d111c" d="M1 1h7v1h-7zM9 1h1v1h-1zM11 1h3v1h-3zM17 1h1v1h-1zM20 1h2v1h-2zM23 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h2v1h-2zM17 2h3v1h-3zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM10 3h2v1h-2zM14 3h3v1h-3zM20 3h1v1h-1zM23 3h1v1h-1zM25 3h3v1h-3zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h3v1h-3zM18 4h3v1h-3zM23 4h1v1h-1zM25 4h3v1h-3zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM13 5h1v1h-1zM16 5h2v1h-2zM20 5h1v1h-1zM23 5h1v1h-1zM25 5h3v1h-3zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM12 6h4v1h-4zM18 6h4v1h-4zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h7v1h-7zM9 8h1v1h-1zM15 8h4v1h-4zM20 8h1v1h-1zM1 9h1v1h-1zM3 9h2v1h-2zM6 9h3v1h-3zM10 9h1v1h-1zM12 9h3v1h-3zM16 9h5v1h-5zM23 9h1v1h-1zM26 9h1v1h-1zM28 9h2v1h-2zM2 10h1v1h-1zM5 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM20 10h6v1h-6zM29 10h1v1h-1zM2 11h1v1h-1zM5 11h3v1h-3zM14 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM27 11h2v1h-2zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h3v1h-3zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM29 12h1v1h-1zM1 13h4v1h-4zM6 13h3v1h-3zM15 13h4v1h-4zM20 13h1v1h-1zM24 13h1v1h-1zM26 13h2v1h-2zM1 14h1v1h-1zM4 14h2v1h-2zM9 14h3v1h-3zM15 14h4v1h-4zM20 14h1v1h-1zM22 14h2v1h-2zM27 14h3v1h-3zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h2v1h-2zM10 15h1v1h-1zM12 15h3v1h-3zM17 15h1v1h-1zM19 15h3v1h-3zM23 15h1v1h-1zM27 15h3v1h-3zM3 16h1v1h-1zM5 16h2v1h-2zM10 16h1v1h-1zM12 16h2v1h-2zM15 16h2v1h-2zM21 16h5v1h-5zM28 16h1v1h-1zM1 17h4v1h-4zM7 17h2v1h-2zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h2v1h-2zM28 17h1v1h-1zM4 18h1v1h-1zM8 18h3v1h-3zM13 18h1v1h-1zM15 18h2v1h-2zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h3v1h-3zM1 19h1v1h-1zM3 19h1v1h-1zM6 19h2v1h-2zM10 19h1v1h-1zM12 19h1v1h-1zM14 19h6v1h-6zM21 19h2v1h-2zM24 19h2v1h-2zM27 19h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h6v1h-6zM18 20h1v1h-1zM22 20h1v1h-1zM24 20h2v1h-2zM27 20h1v1h-1zM2 21h6v1h-6zM9 21h7v1h-7zM17 21h3v1h-3zM21 21h7v1h-7zM9 22h1v1h-1zM12 22h2v1h-2zM17 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM25 22h5v1h-5zM1 23h7v1h-7zM9 23h1v1h-1zM15 23h1v1h-1zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM28 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h8v1h-8zM19 24h3v1h-3zM25 24h2v1h-2zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM11 25h3v1h-3zM18 25h1v1h-1zM21 25h5v1h-5zM27 25h1v1h-1zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM9 26h3v1h-3zM13 26h2v1h-2zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h3v1h-3zM24 26h3v1h-3zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM9 27h4v1h-4zM14 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM12 28h1v1h-1zM16 28h2v1h-2zM21 28h1v1h-1zM23 28h2v1h-2zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h7v1h-7zM9 29h2v1h-2zM13 29h4v1h-4zM19 29h4v1h-4zM24 29h1v1h-1zM28 29h1v1h-1z"/></svg><!-- qr:end -->
+              <span>Scan with your phone<br />to install.</span>
+            </div>
+          </div>
 
-            <figure class="spot-card reveal" style="margin: 0">
-              <div class="spot-media">
-                <img
-                  src="assets/cityframe-rooftop.jpg"
-                  alt="Minimal rooftop walls and geometry under an open sky"
-                  width="932"
-                  height="1400"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="spot-tag">
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-                  </svg>
-                  Golden hour 18:04 – 18:51
-                </span>
-                <figcaption class="spot-title">
-                  <strong>Rooftop terrace, block 12</strong>
-                  <span>Open sky · geometric · south-west facing</span>
-                </figcaption>
-              </div>
-
-              <div class="spot-facts">
-                <div class="fact ok">
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 3v6M17 3v6" />
-                    <path d="M5 9h14v3a7 7 0 0 1-7 7 7 7 0 0 1-7-7Z" />
-                    <path d="M12 19v3" />
-                  </svg>
-                  <div>
-                    <b>Power on site</b>
-                    <span>2 outdoor sockets</span>
-                  </div>
-                </div>
-
-                <div class="fact ok">
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 17h14v-4l-2-5H7l-2 5Z" />
-                    <circle cx="8" cy="17" r="2" />
-                    <circle cx="16" cy="17" r="2" />
-                  </svg>
-                  <div>
-                    <b>Parking</b>
-                    <span>Van access, 90m</span>
-                  </div>
-                </div>
-
-                <div class="fact warn">
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 3h9l3 3v15H6Z" />
-                    <path d="M10 12h5M10 16h5" />
-                  </svg>
-                  <div>
-                    <b>Permit needed</b>
-                    <span>Crew over 6 people</span>
-                  </div>
-                </div>
-
-                <div class="fact">
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" />
-                    <circle cx="12" cy="10" r="2.5" />
-                  </svg>
-                  <div>
-                    <b>Access</b>
-                    <span>Public, 07:00 – 22:00</span>
-                  </div>
-                </div>
-              </div>
-            </figure>
+          <div class="hero-visual" data-hero-visual>
+            <p class="sample-label">Sample plan in the app</p>
+            <!-- screen:plan:start --><picture class="shot"><source media="(max-width: 759px)" type="image/avif" srcset="/assets/app/plan-top-390-98e8fa22.avif 390w, /assets/app/plan-top-780-11e82569.avif 780w" sizes="300px" /><source media="(max-width: 759px)" type="image/webp" srcset="/assets/app/plan-top-390-98d46c99.webp 390w, /assets/app/plan-top-780-751ac9d1.webp 780w" sizes="300px" /><source type="image/avif" srcset="/assets/app/plan-390-47528b21.avif 390w, /assets/app/plan-780-0ff7fb0a.avif 780w" sizes="(min-width: 760px) 340px, 300px" /><source type="image/webp" srcset="/assets/app/plan-390-dda98435.webp 390w, /assets/app/plan-780-432d351c.webp 780w" sizes="(min-width: 760px) 340px, 300px" /><img src="/assets/app/plan-780-432d351c.webp" width="1206" height="2622" alt="CityFrame plan screen: the sample plan in San Miguel de Allende with 3 stops, their arrival times and the evening golden hour." fetchpriority="high" /></picture><!-- screen:plan:end -->
+            <p class="band" aria-label="Golden hour on 19 December in San Miguel de Allende: 07:14 to 07:47 and 17:33 to 18:06">
+              <strong>Golden hour</strong>
+              <span>07:14–07:47 · 17:33–18:06</span>
+            </p>
           </div>
         </div>
       </section>
 
-      <!-- ========================= FEATURES ========================= -->
-      <section aria-labelledby="features-title">
-        <div class="container feature-grid">
-          <div class="feature-media reveal">
-            <img
-              src="assets/cityframe-alley.jpg"
-              alt="A narrow urban alley lit by low sun"
-              width="932"
-              height="1400"
-              loading="lazy"
-              decoding="async"
-            />
+      <section class="section on-surface" id="how" aria-labelledby="how-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-title">Three steps, and the crew knows the plan.</h2>
+            <p>No more pins, screenshots and “what time again?” in the group chat.</p>
           </div>
 
-          <div class="feature-copy">
-            <div class="reveal">
-              <p class="eyebrow" style="margin-bottom: var(--s-4)">
-                Built for the shoot day
+          <ol class="steps">
+            <li>
+              <div class="step-text">
+                <span class="step-number" aria-hidden="true">1</span>
+                <h3>Find a spot</h3>
+                <p>Browse spots by city and look, each with today’s golden hour. Or add your own.</p>
+              </div>
+              <!-- screen:home:start --><picture class="shot cropped" style="aspect-ratio: 1206 / 1530"><source type="image/avif" srcset="/assets/app/home-top-390-458cb3da.avif 390w, /assets/app/home-top-780-1fcfb043.avif 780w" sizes="240px" /><source type="image/webp" srcset="/assets/app/home-top-390-7cfdb922.webp 390w, /assets/app/home-top-780-ee8968a2.webp 780w" sizes="240px" /><img src="/assets/app/home-top-780-ee8968a2.webp" width="1206" height="1530" alt="CityFrame Home: San Miguel de Allende with today’s golden hour and a row of spots." loading="lazy" decoding="async" /></picture><!-- screen:home:end -->
+            </li>
+            <li>
+              <div class="step-text">
+                <span class="step-number" aria-hidden="true">2</span>
+                <h3>Add it to a plan</h3>
+                <p>Give each stop an arrival time and a note. The plan keeps them in order.</p>
+              </div>
+              <!-- screen:sheet:start --><picture class="shot"><source type="image/avif" srcset="/assets/app/sheet-390-17624c5b.avif 390w, /assets/app/sheet-780-4b1fcdd4.avif 780w" sizes="240px" /><source type="image/webp" srcset="/assets/app/sheet-390-ca5333bc.webp 390w, /assets/app/sheet-780-e4d83d60.webp 780w" sizes="240px" /><img src="/assets/app/sheet-780-e4d83d60.webp" width="1206" height="2622" alt="Adding a spot to a shoot plan: arrival time and stop notes filled in." loading="lazy" decoding="async" /></picture><!-- screen:sheet:end -->
+            </li>
+            <li>
+              <div class="step-text">
+                <span class="step-number" aria-hidden="true">3</span>
+                <h3>Send one link</h3>
+                <p>Share it in WhatsApp, iMessage or email. Your crew opens it in a browser, no install needed. Two crew join free.</p>
+              </div>
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true"><span>cityframe-eight.vercel.app/j/…</span></div>
+                <!-- demo:start -->
+          <div class="demo planview" aria-label="Sample plan, as the crew sees it in a browser">
+      <p class="plan-title">San Miguel golden hour</p>
+      <p class="date">Saturday 19 December</p>
+      <p class="owner"><span class="avatar" aria-hidden="true">L</span><span>Planned by Lena · 3 people going</span></p>
+      
+      <div class="lightbar" role="img" aria-label="Sunrise 07:14, sunset 18:06, Evening golden hour 17:33–18:06, Morning golden hour 07:14–07:47, Stop 1 at 16:50, Stop 2 at 17:25, Stop 3 at 17:50">
+        <div class="track"><span class="day" style="left:7.8%;width:84.4%"></span><span class="gold" style="left:7.8%;width:4.2%"></span><span class="gold" style="left:88%;width:4.2%"></span><span class="tick" style="left:82.4%;transform:translateX(-82.4%)">1·2</span><span class="tick" style="left:90.2%;transform:translateX(-90.2%)">3</span></div>
+        <div class="ends"><span style="left:7.8%;transform:translateX(-7.8%)">07:14</span><span style="left:92.2%;transform:translateX(-92.2%)">18:06</span></div>
+      </div>
+      <dl class="light"><div><dt>Evening golden hour</dt><dd>17:33–18:06</dd></div><div><dt>Morning golden hour</dt><dd>07:14–07:47</dd></div></dl>
+      <p class="notes">Meet at the Jardín. Bring the 35mm.</p>
+      <p class="stops-head">3 stops</p>
+      <ol class="stops"><li class="stop">
+          <span class="num" aria-hidden="true">1</span>
+          <div class="stop-body">
+            <p class="stop-name">Calle Aldama</p>
+            <p class="muted">San Miguel de Allende · Calle Aldama</p>
+            
+            <p class="note">Warm walls in the low sun</p>
+            
+          </div>
+          <time datetime="2026-12-19T22:50:00Z">16:50</time>
+        </li><li class="stop">
+          <span class="num" aria-hidden="true">2</span>
+          <div class="stop-body">
+            <p class="stop-name">Calle de Jesús</p>
+            <p class="muted">San Miguel de Allende · Calle de Jesús</p>
+            
+            <p class="note">The Parroquia at the end of the street</p>
+            
+          </div>
+          <time datetime="2026-12-19T23:25:00Z">17:25</time>
+        </li><li class="stop">
+          <span class="num" aria-hidden="true">3</span>
+          <div class="stop-body">
+            <p class="stop-name">Jardín Principal</p>
+            <p class="muted">San Miguel de Allende · Jardín Principal</p>
+            
+            <p class="note">Golden light on the Parroquia</p>
+            
+          </div>
+          <time datetime="2026-12-19T23:50:00Z">17:50</time>
+        </li></ol>
+      <span class="button join-preview" aria-hidden="true">Join Lena’s crew</span>
+          </div>
+          <!-- demo:end -->
+              </div>
+              <p class="caption">The same plan, as your crew sees it in a browser.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section light-section" id="day" aria-labelledby="day-title">
+        <div class="container light-grid">
+          <div>
+            <div class="section-head">
+              <p class="eyebrow">Golden hour</p>
+              <h2 id="day-title">Plan with the light.</h2>
+              <p>
+                Spots show their golden hour for the day, and every plan shows sunrise, sunset and
+                both golden hours for its date, with each stop placed on the day.
               </p>
-              <h2 id="features-title">
-                Choose a location with the call sheet already in mind.
-              </h2>
             </div>
+            <!-- day:start -->
+          <div class="lightbar" role="img" aria-label="Sunrise 07:14, sunset 18:06, Evening golden hour 17:33–18:06, Morning golden hour 07:14–07:47, Stop 1 at 16:50, Stop 2 at 17:25, Stop 3 at 17:50">
+        <div class="track"><span class="day" style="left:7.8%;width:84.4%"></span><span class="gold" style="left:7.8%;width:4.2%"></span><span class="gold" style="left:88%;width:4.2%"></span><span class="tick" style="left:82.4%;transform:translateX(-82.4%)">1</span><span class="tick" style="left:86.9%;transform:translateX(-86.9%)">2</span><span class="tick" style="left:90.2%;transform:translateX(-90.2%)">3</span></div>
+        <div class="ends"><span style="left:7.8%;transform:translateX(-7.8%)">07:14</span><span style="left:92.2%;transform:translateX(-92.2%)">18:06</span></div>
+      </div>
+          <ol class="day-list">
+            <li>
+              <time datetime="2026-12-19T22:50:00Z">16:50</time>
+              <strong>1. Calle Aldama</strong>
+              <span>Warm walls in the low sun</span>
+            </li>
+            <li>
+              <time datetime="2026-12-19T23:25:00Z">17:25</time>
+              <strong>2. Calle de Jesús</strong>
+              <span>The Parroquia at the end of the street</span>
+            </li>
+            <li>
+              <time datetime="2026-12-19T23:50:00Z">17:50</time>
+              <strong>3. Jardín Principal</strong>
+              <span>Golden light on the Parroquia</span>
+            </li>
+          </ol>
+          <!-- day:end -->
+          </div>
+          <!-- screen:spot:start --><picture class="shot"><source type="image/avif" srcset="/assets/app/spot-390-2e6b606b.avif 390w, /assets/app/spot-780-75e7ab16.avif 780w" sizes="260px" /><source type="image/webp" srcset="/assets/app/spot-390-6f139e61.webp 390w, /assets/app/spot-780-debfa421.webp 780w" sizes="260px" /><img src="/assets/app/spot-780-debfa421.webp" width="1206" height="2622" alt="A spot in San Miguel de Allende with its golden hour for the day." loading="lazy" decoding="async" /></picture><!-- screen:spot:end -->
+        </div>
+      </section>
 
-            <ul class="feature-list reveal-group">
-              <li>
-                <span class="feature-icon" aria-hidden="true">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M3 6h18M6 12h12M10 18h4" />
-                  </svg>
-                </span>
-                <div>
-                  <strong>Search by creative intent</strong>
-                  <p>
-                    Filter for rooftops, brutalist texture, golden hour, water
-                    reflections, or whatever is walkable from where you stand.
-                  </p>
-                </div>
-              </li>
-
-              <li>
-                <span class="feature-icon" aria-hidden="true">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M12 3 4 6.5v5c0 4.6 3.2 8.4 8 9.5 4.8-1.1 8-4.9 8-9.5v-5Z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                </span>
-                <div>
-                  <strong>Validate the practical details</strong>
-                  <p>
-                    Power, parking, restrooms, accessibility, public access
-                    hours, and permit notes — recorded per location, not
-                    guessed.
-                  </p>
-                </div>
-              </li>
-
-              <li>
-                <span class="feature-icon" aria-hidden="true">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M6 3h12v18l-6-4.5L6 21Z" />
-                  </svg>
-                </span>
-                <div>
-                  <strong>Save and share what matters</strong>
-                  <p>
-                    Organise spots into collections, hand them to the crew with a
-                    link, and keep the best ideas ready for the next production.
-                  </p>
-                </div>
-              </li>
+      <section class="section on-surface spots" id="spots" aria-labelledby="spots-title">
+        <div class="container spots-grid">
+          <div>
+            <div class="section-head">
+              <p class="eyebrow">Spots</p>
+              <h2 id="spots-title">You don’t start from a blank map.</h2>
+              <p>1,828 spots in 105 cities, picked for shooting. Add your own when you find one.</p>
+            </div>
+            <ul class="cities">
+              <li>London <span>144</span></li>
+              <li>New York <span>135</span></li>
+              <li>San Francisco <span>91</span></li>
+              <li>Shanghai <span>80</span></li>
+              <li>Berlin <span>61</span></li>
+              <li>Doha <span>57</span></li>
+              <li>Los Angeles <span>48</span></li>
+              <li>Paris <span>40</span></li>
+            </ul>
+            <ul class="aesthetics" aria-label="Filter by look">
+              <li>Urban Minimalist</li>
+              <li>Natural Landscape</li>
+              <li>Golden Hour</li>
+              <li>Neon Noir</li>
+              <li>Cottagecore</li>
+              <li>Brutalist</li>
+              <li>Street Style</li>
+              <li>Romantic</li>
+              <li>Industrial</li>
+              <li>High Fashion</li>
             </ul>
           </div>
+          <figure class="map-figure">
+            <!-- screen:map:start --><picture class="shot"><source type="image/avif" srcset="/assets/app/map-390-efd098bd.avif 390w, /assets/app/map-780-1677b383.avif 780w" sizes="260px" /><source type="image/webp" srcset="/assets/app/map-390-4785d2d0.webp 390w, /assets/app/map-780-fbed9b70.webp 780w" sizes="260px" /><img src="/assets/app/map-780-fbed9b70.webp" width="1206" height="2622" alt="The CityFrame map of Singapore, with a pin for every spot." loading="lazy" decoding="async" /></picture><!-- screen:map:end -->
+            <figcaption><b>203</b><span>spots in Singapore</span></figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- ========================= WORKFLOW ========================= -->
-      <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+      <section class="section" id="questions" aria-labelledby="questions-title">
         <div class="container">
-          <div class="section-head reveal">
+          <div class="section-head">
+            <h2 id="questions-title">Questions</h2>
+          </div>
+          <dl class="faq">
             <div>
-              <p class="eyebrow">The workflow</p>
-              <h2 id="workflow-title">From first idea to call time.</h2>
+              <dt>Does my crew need the app?</dt>
+              <dd>
+                Not to read the plan. The link opens a web page with the stops, times,
+                notes and golden hour. To join the crew, they install CityFrame and create
+                an account.
+              </dd>
             </div>
-            <p class="lede">
-              Discovery, logistics, and planning sit in one flow — so the shoot
-              does not fall apart the moment the location is picked.
-            </p>
-          </div>
-
-          <div class="steps reveal-group">
-            <article class="step">
-              <span class="step-number">01</span>
-              <div class="step-body">
-                <h3>Find the frame</h3>
-                <p>
-                  Start from a city, a vibe, a lighting condition, or a nearby
-                  map search, and shortlist real locations worth scouting.
-                </p>
-              </div>
-            </article>
-
-            <article class="step">
-              <span class="step-number">02</span>
-              <div class="step-body">
-                <h3>Check the ground truth</h3>
-                <p>
-                  Compare access, facilities, transit, and production notes
-                  before committing a crew and a budget to a location.
-                </p>
-              </div>
-            </article>
-
-            <article class="step">
-              <span class="step-number">03</span>
-              <div class="step-body">
-                <h3>Build the route</h3>
-                <p>
-                  Assemble a shoot plan with stops, timings, and status, then
-                  share links that open straight into the app.
-                </p>
-              </div>
-            </article>
-          </div>
+            <div>
+              <dt>Who can see my plan?</dt>
+              <dd>
+                Anyone who has the link, for 30 days. Crew names are never shown on the
+                web page, so send it only to people on the shoot. You can turn the link
+                off at any time.
+              </dd>
+            </div>
+            <div>
+              <dt>Is it free?</dt>
+              <dd>
+                Yes. The free plan covers 1 shoot plan with up to 2 crew. CityFrame Pro
+                removes both limits.
+              </dd>
+            </div>
+            <div>
+              <dt>Which cities?</dt>
+              <dd>
+                Singapore has the most spots, then London, New York and San Francisco:
+                105 cities in all. You can add your own spots.
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <!-- ========================= GALLERY ========================= -->
-      <section id="locations" aria-labelledby="locations-title">
+      <section class="section on-surface close" id="get" aria-labelledby="get-title">
         <div class="container">
-          <div class="section-head reveal">
-            <div>
-              <p class="eyebrow">Locations</p>
-              <h2 id="locations-title">Scout beyond the obvious map pin.</h2>
+          <h2 id="get-title">Send the next shoot as one link.</h2>
+          <div class="badges">
+              <a class="badge apple" data-store="ios" href="https://apps.apple.com/app/id6792087013" rel="noreferrer"
+                ><img src="/assets/badges/app-store-a26fc5b3.svg" width="144" height="48" alt="Download on the App Store"
+              /></a>
+              <a class="badge google" data-store="android" href="https://play.google.com/store/apps/details?id=com.aequinovare.cityframe&amp;referrer=utm_source%3Dcityframe_web%26utm_medium%3Dhome" rel="noreferrer"
+                ><img src="/assets/badges/google-play-f72611e2.png" width="184" height="71" alt="Get it on Google Play"
+              /></a>
             </div>
-            <p class="lede">
-              The locations worth keeping combine visual character with
-              information your team can actually trust on the day.
-            </p>
-          </div>
-
-          <div class="gallery reveal-group">
-            <figure class="shot large" style="margin: 0">
-              <img
-                src="assets/cityframe-alley.jpg"
-                alt="A narrow urban alley lit by low sun"
-                width="932"
-                height="1400"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                <strong>Alley, low sun</strong>
-                <span>Hard shadows · narrow · late afternoon</span>
-              </figcaption>
-            </figure>
-
-            <div class="shot-stack">
-              <figure class="shot small" style="margin: 0">
-                <img
-                  src="assets/cityframe-hero.jpg"
-                  alt="A pink architectural terrace with geometric stairs"
-                  width="1321"
-                  height="1800"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>
-                  <strong>Pink terrace</strong>
-                  <span>Colour block · stairs</span>
-                </figcaption>
-              </figure>
-
-              <figure class="shot small" style="margin: 0">
-                <img
-                  src="assets/cityframe-rooftop.jpg"
-                  alt="Minimal rooftop walls under a blue sky"
-                  width="932"
-                  height="1400"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>
-                  <strong>Rooftop, open sky</strong>
-                  <span>Minimal · unobstructed</span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================= SHARED LINKS ======================= -->
-      <section class="workflow" id="links" aria-labelledby="links-title">
-        <div class="container">
-          <div class="section-head reveal">
-            <div>
-              <p class="eyebrow">Shared links</p>
-              <h2 id="links-title">Spots and invites open in the app.</h2>
-            </div>
-            <p class="lede">
-              Send a location or a shoot plan invite to the crew. Installed
-              devices open CityFrame directly; everyone else lands on a working
-              fallback page.
-            </p>
-          </div>
-
-          <div class="link-grid reveal-group">
-            <article class="link-card">
-              <code>cityframe-eight.vercel.app/s/&lt;spotId&gt;</code>
-              <p>
-                A single location, with its production details attached, opened
-                in the mobile app when installed.
-              </p>
-            </article>
-
-            <article class="link-card">
-              <code>cityframe-eight.vercel.app/j/&lt;token&gt;</code>
-              <p>
-                An invite that routes a collaborator straight into the shoot plan
-                they were added to.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================= FINAL CTA ========================= -->
-      <section class="cta" id="launch" aria-labelledby="cta-title">
-        <div class="cta-bg" aria-hidden="true">
-          <img
-            src="assets/cityframe-hero.jpg"
-            alt=""
-            width="1321"
-            height="1800"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="cta-scrim" aria-hidden="true"></div>
-
-        <div class="container cta-inner reveal">
-          <div>
-            <p class="eyebrow" style="margin-bottom: var(--s-4)">Now on iOS and Android</p>
-            <h2 id="cta-title">Bring your city into frame.</h2>
-          </div>
-          <p class="lede">
-            Install CityFrame, save the spots worth shooting, and send your crew
-            one plan with the light, access and logistics already worked out.
-          </p>
-          <div class="cta-actions">
-            <a
-              class="button primary"
-              href="https://apps.apple.com/app/id6792087013"
-              rel="noopener"
-            >
-              Download on the App Store
-            </a>
-            <a
-              class="button ghost"
-              href="https://play.google.com/store/apps/details?id=com.aequinovare.cityframe"
-              rel="noopener"
-              >Get it on Google Play</a
-            >
-          </div>
+          <p class="terms-line">Free: 1 shoot plan, up to 2 crew. Account required.</p>
         </div>
       </section>
     </main>
 
-    <footer>
-      <div class="container footer-row">
-        <a class="brand" href="./" aria-label="CityFrame home">
-          <span class="brand-mark" aria-hidden="true">
-            <span class="brand-dot"></span>
-          </span>
-          <span>CityFrame</span>
-        </a>
-
-        <nav class="footer-links" aria-label="Footer">
-          <a href="#discover">Discover</a>
-          <a href="#workflow">Workflow</a>
-          <a href="#locations">Locations</a>
-          <a href="#links">Shared links</a>
-          <a href="support.html">Support</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
+    <footer class="site-footer">
+      <div class="container">
+        <a class="brand" href="/" aria-label="CityFrame home"><span class="brand-mark" aria-hidden="true"></span>CityFrame</a>
+        <nav aria-label="Footer">
+          <a href="/support">Support</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
         </nav>
-
-        <span>© <span id="year">2026</span> AequiNovare OÜ</span>
+        <span>© 2026 AequiNovare OÜ</span>
       </div>
     </footer>
 
-    <div class="mobile-cta" id="mobile-cta">
-      <a class="button primary" href="#launch" data-store-link>Get the app</a>
+    <div class="sticky-cta" data-sticky hidden>
+      <a class="button" href="#get" data-get-app data-track="sticky">Get CityFrame, free</a>
     </div>
 
     <script>
+      // Progressive only: every link works without this.
       (function () {
-        var reduced = window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches;
-
-        /* "Get the app" goes straight to the right store on a phone; desktop
-           scrolls to the section that offers both. */
-        var IOS_STORE_URL = "https://apps.apple.com/app/id6792087013";
-        var ANDROID_STORE_URL =
-          "https://play.google.com/store/apps/details?id=com.aequinovare.cityframe";
         var ua = navigator.userAgent || "";
-        // Android first: the iPadOS check below also matches touch-enabled
-        // desktop browsers that report a Mac platform.
-        var isAndroid = /Android/.test(ua);
-        var isIOS =
-          /iPad|iPhone|iPod/.test(ua) ||
-          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-        var storeUrl = isAndroid
-          ? ANDROID_STORE_URL
-          : isIOS
-            ? IOS_STORE_URL
+        var platform = /Android/.test(ua)
+          ? "android"
+          : /iPhone|iPad|iPod/.test(ua) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+            ? "ios"
             : null;
-        if (storeUrl) {
-          document.querySelectorAll("[data-store-link]").forEach(function (a) {
-            a.href = storeUrl;
-            a.rel = "noopener";
+
+        // On a phone, show the visitor's own store and point the buttons at it.
+        if (platform) {
+          var other = platform === "ios" ? "android" : "ios";
+          document.querySelectorAll('[data-store="' + other + '"]').forEach(function (a) {
+            a.hidden = true;
+          });
+          var own = document.querySelector('[data-store="' + platform + '"]');
+          document.querySelectorAll("[data-get-app]").forEach(function (a) {
+            if (own) a.href = own.href;
           });
         }
 
-        document.getElementById("year").textContent =
-          new Date().getFullYear();
+        // Store clicks, counted without cookies (Vercel Web Analytics).
+        document.addEventListener("click", function (event) {
+          var link = event.target.closest && event.target.closest("[data-store], [data-track]");
+          if (!link || !window.va) return;
+          window.va("event", {
+            name: "store_clicked",
+            data: { store: link.getAttribute("data-store") || platform || "unknown", place: link.getAttribute("data-track") || "badge" }
+          });
+        });
 
-        /* Header goes glass once the hero starts scrolling past. */
-        var topbar = document.getElementById("topbar");
-        var sentinel = document.getElementById("scroll-sentinel");
-        var mobileCta = document.getElementById("mobile-cta");
-
-        if ("IntersectionObserver" in window) {
-          new IntersectionObserver(
-            function (entries) {
-              var stuck = !entries[0].isIntersecting;
-              topbar.dataset.stuck = String(stuck);
-              mobileCta.dataset.visible = String(stuck);
-            },
-            { rootMargin: "-80px 0px 0px 0px" }
-          ).observe(sentinel);
-
-          /* Scroll reveal — never hides content when JS or IO is unavailable. */
-          if (!reduced) {
-            var revealObserver = new IntersectionObserver(
-              function (entries, obs) {
-                entries.forEach(function (entry) {
-                  if (entry.isIntersecting) {
-                    entry.target.dataset.shown = "true";
-                    obs.unobserve(entry.target);
-                  }
-                });
-              },
-              { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
-            );
-
-            document
-              .querySelectorAll(".reveal, .reveal-group")
-              .forEach(function (el) {
-                revealObserver.observe(el);
-              });
-          } else {
-            document
-              .querySelectorAll(".reveal, .reveal-group")
-              .forEach(function (el) {
-                el.dataset.shown = "true";
-              });
-          }
-        } else {
-          document
-            .querySelectorAll(".reveal, .reveal-group")
-            .forEach(function (el) {
-              el.dataset.shown = "true";
-            });
-        }
+        // Phones: a bottom bar once the hero buttons scroll away, hidden near the
+        // closing buttons so two identical buttons never stack.
+        var bar = document.querySelector("[data-sticky]");
+        var hero = document.querySelector(".hero .badges");
+        var close = document.getElementById("get");
+        if (!bar || !hero || !close || !("IntersectionObserver" in window)) return;
+        if (!window.matchMedia("(max-width: 759px)").matches) return;
+        bar.hidden = false;
+        document.body.classList.add("has-sticky");
+        var heroVisible = true;
+        var closeVisible = false;
+        var update = function () {
+          var shown = !heroVisible && !closeVisible;
+          bar.classList.toggle("shown", shown);
+          bar.inert = !shown;
+        };
+        new IntersectionObserver(function (entries) {
+          heroVisible = entries[0].isIntersecting;
+          update();
+        }).observe(hero);
+        new IntersectionObserver(function (entries) {
+          closeVisible = entries[0].isIntersecting;
+          update();
+        }).observe(close);
       })();
     </script>
-
-    <noscript>
-      <style>
-        .reveal,
-        .reveal-group > * {
-          opacity: 1 !important;
-          transform: none !important;
-        }
-      </style>
-    </noscript>
   </body>
 </html>

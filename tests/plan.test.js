@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 
 const handler = require('../api/plan.js');
 const { buildPage, fetchPreview, formatDate, formatTime, shortAddress, PREVIEW_AGENT } = handler;
+const { lightBar, SHARE_IMAGE, IOS_STORE_URL } = require('../api/_lib/planView.js');
 
 const TOKEN = 'abcdefghijklmnopqrstuv__';
 const NOW = new Date('2026-11-26T12:00:00Z');
@@ -59,12 +60,13 @@ const okPreview = (overrides = {}) => ({
   ...overrides
 });
 
-const render = data => buildPage(TOKEN, { ok: true, data }, NOW);
+const render = (data, platform = 'ios') => buildPage(TOKEN, { ok: true, data }, NOW, platform);
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
 
 test('a live plan renders title, date, light, stops and notes', () => {
   const { status, html } = render(okPreview());
   assert.equal(status, 200);
-  assert.match(html, /<h1>Marina sunset<\/h1>/);
+  assert.match(html, /<h1 class="plan-title">Marina sunset<\/h1>/);
   // Stored as local midnight: 16:00 UTC on the 5th is Sunday 6 December in Singapore.
   assert.match(html, /Sunday 6 December/);
   assert.match(html, /Evening golden hour<\/dt><dd>18:35–19:03/);
@@ -80,29 +82,51 @@ test('the page is noindex and carries a link preview', () => {
   const { html } = render(okPreview());
   assert.match(html, /<meta name="robots" content="noindex, nofollow" \/>/);
   assert.match(html, /<meta property="og:title" content="Marina sunset" \/>/);
-  assert.match(html, /<meta property="og:image" content="https:\/\/cdn.example\/h_640.webp\?v=2" \/>/);
   assert.match(html, /og:description" content="Sunday 6 December · 2 stops · 3 people going · Evening golden hour 18:35–19:03"/);
   assert.match(html, new RegExp('og:url" content="https://cityframe-eight.vercel.app/j/' + TOKEN));
 });
 
-test('the preview image falls back to the site image without a stop photo', () => {
-  const data = okPreview();
-  data.stops.forEach(s => { s.photo_url = null; });
-  assert.match(render(data).html, /og:image" content="https:\/\/cityframe-eight.vercel.app\/assets\/cityframe-hero.jpg"/);
-});
-
-test('the join button opens the app scheme with this token', () => {
+test('spot photos are never shown, on the page or in the link preview', () => {
   const { html } = render(okPreview());
-  assert.match(html, /id="join"/);
-  assert.match(html, /Join Lena’s crew/);
-  assert.ok(html.includes(JSON.stringify('com.aequinovare.cityframe://j/' + TOKEN)));
+  assert.ok(!html.includes('cdn.example'), 'no stop photo');
+  assert.ok(html.includes('<meta property="og:image" content="' + SHARE_IMAGE + '" />'));
+  assert.doesNotMatch(SHARE_IMAGE, /cityframe-hero/);
 });
 
-test('a full invite renders without the join button', () => {
-  const { status, html } = render(okPreview({ can_join: false }));
+test('on an iPhone, Join is a link to the App Store and the app opens second', () => {
+  const { html } = render(okPreview(), 'ios');
+  assert.match(html, new RegExp('<a class="button" id="join" href="' + IOS_STORE_URL + '" rel="noreferrer">Join Lena’s crew</a>'));
+  assert.ok(html.includes('href="com.aequinovare.cityframe://j/' + TOKEN + '"'), 'scheme link with this token');
+  assert.match(html, /Already have the app\? Open/);
+  assert.match(html, /Joining needs an account/);
+  // The script copies the invite link on the way to the store and never blocks the link.
+  assert.ok(html.includes(JSON.stringify('https://cityframe-eight.vercel.app/j/' + TOKEN)));
+  assert.doesNotMatch(html, /preventDefault\(\)/);
+});
+
+test('on Android, Join goes to Google Play with a referrer and no token', () => {
+  const { html } = render(okPreview(), 'android');
+  const href = html.match(/id="join" href="([^"]+)"/)[1].replace(/&amp;/g, '&');
+  assert.ok(href.startsWith('https://play.google.com/store/apps/details?id=com.aequinovare.cityframe&referrer='));
+  const referrer = decodeURIComponent(new URL(href).searchParams.get('referrer'));
+  assert.equal(referrer, 'utm_source=cityframe_web&utm_medium=plan');
+  assert.ok(!href.includes(TOKEN));
+});
+
+test('on a desktop, the visitor copies the link instead', () => {
+  const { html } = render(okPreview(), 'desktop');
+  assert.match(html, /<button class="button" id="copy" type="button" hidden>Copy link for your phone<\/button>/);
+  assert.match(html, /id="join" href="[^"]+" rel="noreferrer" hidden>/, 'store link kept for iPadOS, hidden');
+  assert.match(html, /<p class="linktext">https:\/\/cityframe-eight.vercel.app\/j\/abcdefghijklmnopqrstuv__<\/p>/);
+});
+
+test('a used-up invite renders without the join button, with this platform’s store', () => {
+  const { status, html } = render(okPreview({ can_join: false }), 'android');
   assert.equal(status, 200);
   assert.doesNotMatch(html, /id="join"/);
+  assert.doesNotMatch(html, /<script>/);
   assert.match(html, /no places left\. Ask Lena for a new link/);
+  assert.match(html, /<a class="button" href="https:\/\/play\.google\.com\/[^"]+" rel="noreferrer">Get CityFrame<\/a>/);
 });
 
 test('user content is escaped', () => {
@@ -119,13 +143,26 @@ test('user content is escaped', () => {
   assert.match(html, /&quot;quoted&quot; &amp; &lt;b&gt;bold&lt;\/b&gt;/);
 });
 
-test('cancelled and completed plans say so', () => {
-  const cancelled = okPreview();
-  cancelled.plan.status = 'cancelled';
-  assert.match(render(cancelled).html, /This shoot was cancelled\./);
-  const completed = okPreview();
-  completed.plan.status = 'completed';
-  assert.match(render(completed).html, /This shoot has already happened\./);
+test('cancelled and completed plans say so and offer no join', () => {
+  for (const [status, text] of [
+    ['cancelled', /This shoot was cancelled\./],
+    ['completed', /This shoot has already happened\./]
+  ]) {
+    const data = okPreview();
+    data.plan.status = status;
+    const { html } = render(data);
+    assert.match(html, text);
+    assert.doesNotMatch(html, /id="join"/, status);
+    assert.doesNotMatch(html, /<script>/, status);
+  }
+});
+
+test('an owner avatar is only loaded from an https URL', () => {
+  const data = okPreview();
+  data.owner.avatar_url = 'javascript:alert(1)';
+  const { html } = render(data);
+  assert.doesNotMatch(html, /javascript:alert/);
+  assert.match(html, /<span class="avatar" aria-hidden="true">L<\/span>/);
 });
 
 test('a plan without a date or stops still renders', () => {
@@ -136,6 +173,7 @@ test('a plan without a date or stops still renders', () => {
   assert.match(html, /Date to be set/);
   assert.match(html, /No stops yet\./);
   assert.doesNotMatch(html, /class="light"/);
+  assert.doesNotMatch(html, /class="lightbar"/);
 });
 
 test('dead links reveal nothing and use 404 / 410', () => {
@@ -152,11 +190,96 @@ test('dead links reveal nothing and use 404 / 410', () => {
   }
 });
 
-test('an unreachable backend falls back to a plain join screen', () => {
-  const { status, html } = buildPage(TOKEN, { ok: false }, NOW);
+test('an unreachable backend says so, offers a retry and the app, and never offers to join', () => {
+  const { status, html } = buildPage(TOKEN, { ok: false }, NOW, 'ios');
   assert.equal(status, 200);
-  assert.match(html, /Join this shoot plan on CityFrame/);
-  assert.match(html, /id="join"/);
+  assert.match(html, /We couldn’t load this plan right now/);
+  assert.match(html, /<a class="retry" href="https:\/\/[^"]+\/j\/abcdefghijklmnopqrstuv__">Try again<\/a>/);
+  // The store link keeps its clipboard hand-off hook, but its label opens the app.
+  assert.match(html, /id="join" href="https:\/\/apps\.apple\.com\/app\/id6792087013"[^>]*>Open in CityFrame</);
+  const title = html.match(/<h1[^>]*>([^<]+)<\/h1>/)[1];
+  assert.doesNotMatch(title, /join/i);
+  assert.doesNotMatch(html, />Join [^<]*crew</);
+});
+
+test('every page state uses the light theme, self-hosted Inter and no Google Fonts', () => {
+  const pages = [
+    render(okPreview()),
+    render(okPreview({ can_join: false })),
+    buildPage(TOKEN, { ok: true, data: { status: 'expired' } }, NOW),
+    buildPage(TOKEN, { ok: false }, NOW, 'desktop')
+  ];
+  for (const { html } of pages) {
+    assert.match(html, /<meta name="theme-color" content="#f5f6fc" \/>/);
+    assert.match(html, /<link rel="stylesheet" href="\/base\.css" \/>/);
+    assert.match(html, /\/assets\/fonts\/inter-600-[0-9a-f]{8}\.woff2/);
+    assert.doesNotMatch(html, /fonts\.googleapis|Bricolage|Instrument|site\.css|insights/);
+  }
+});
+
+test('every class the plan page renders has a style in base.css', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'base.css'), 'utf8');
+  const states = [
+    render(okPreview(), 'ios'),
+    render(okPreview(), 'android'),
+    render(okPreview(), 'desktop'),
+    render(okPreview({ can_join: false })),
+    render(okPreview({ plan: { ...okPreview().plan, status: 'cancelled' } })),
+    render(okPreview({ plan: { ...okPreview().plan, scheduled_for: null }, stops: [], light: null })),
+    buildPage(TOKEN, { ok: true, data: { status: 'revoked' } }, NOW),
+    buildPage(TOKEN, { ok: false }, NOW, 'desktop')
+  ];
+  const classes = new Set();
+  for (const { html } of states) {
+    for (const [, list] of html.matchAll(/class="([^"]+)"/g)) list.split(/\s+/).forEach(c => classes.add(c));
+  }
+  // Structural hooks styled through a parent, never on their own.
+  const structural = new Set(['stop-body', 'center']);
+  for (const name of classes) {
+    if (structural.has(name)) continue;
+    assert.match(css, new RegExp('\\.' + name.replace(/[-]/g, '\\-') + '\\b'), 'no style for .' + name);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Light bar
+// ---------------------------------------------------------------------------
+
+const LIGHT = okPreview().light;
+const stopAt = iso => ({ name: 'x', scheduled_at: iso });
+
+test('the light bar shows both golden windows and a marker per stop of the day', () => {
+  const html = lightBar(LIGHT, [stopAt('2026-12-06T10:40:00Z'), stopAt(null), stopAt('2026-12-05T23:00:00Z')]);
+  assert.equal((html.match(/class="gold"/g) || []).length, 2);
+  const ticks = [...html.matchAll(/class="tick" style="left:([\d.]+)%;transform:translateX\(-([\d.]+)%\)">([^<]+)</g)];
+  assert.deepEqual(ticks.map(t => t[3]), ['3', '1'], 'time order, list numbers, untimed stop skipped');
+  for (const t of ticks) assert.equal(t[1], t[2]);
+  assert.match(html, /aria-label="Sunrise 06:57, sunset 19:03, Evening golden hour 18:35–19:03, Morning golden hour 06:57–07:24, Stop 3 at 07:00, Stop 1 at 18:40"/);
+});
+
+test('the light bar needs sunrise and sunset, and copes with a missing golden window', () => {
+  assert.equal(lightBar(null, []), '');
+  assert.equal(lightBar({ ...LIGHT, sunrise: null }, []), '');
+  assert.equal(lightBar({ ...LIGHT, sunset: 'not a date' }, []), '');
+  const north = lightBar({ ...LIGHT, golden_morning_end: null, golden_evening_start: null }, []);
+  assert.match(north, /class="lightbar"/);
+  assert.doesNotMatch(north, /class="gold"/);
+});
+
+test('the light bar skips stops on another day, pins outliers and merges close markers', () => {
+  const offDay = lightBar(LIGHT, [stopAt('2026-12-07T10:40:00Z')]);
+  assert.doesNotMatch(offDay, /class="tick"/);
+  const early = lightBar(LIGHT, [stopAt('2026-12-05T17:00:00Z')]);
+  assert.match(early, /class="tick" style="left:0%;transform:translateX\(-0%\)">1</);
+  const close = lightBar(LIGHT, [stopAt('2026-12-06T10:40:00Z'), stopAt('2026-12-06T10:50:00Z')]);
+  assert.match(close, />1·2</);
+});
+
+test('a stop on another day than the light is labelled with its date', () => {
+  const data = okPreview();
+  data.stops[1].scheduled_at = '2026-12-07T01:00:00Z';
+  const { html } = render(data);
+  assert.match(html, /<p class="muted">Monday 7 December<\/p>/);
 });
 
 test('dates and times read in the given zone', () => {
@@ -252,6 +375,8 @@ test('the handler rejects a malformed token without calling the backend', async 
   assert.equal(res.statusCode, 404);
   assert.equal(res.headers['cache-control'], 'no-store');
   assert.equal(res.headers['x-robots-tag'], 'noindex, nofollow');
+  assert.match(res.headers['content-security-policy'], /img-src 'self'/);
+  assert.equal(res.headers['x-content-type-options'], 'nosniff');
 });
 
 test('the handler counts a chat preview as link_preview and a person as web', async () => {
@@ -264,9 +389,10 @@ test('the handler counts a chat preview as link_preview and a person as web', as
     const bot = fakeRes();
     await handler({ method: 'GET', query: { token: TOKEN }, headers: { 'user-agent': 'WhatsApp/2.23' } }, bot);
     const person = fakeRes();
-    await handler({ method: 'GET', query: { token: TOKEN }, headers: { 'user-agent': 'Mozilla/5.0 (iPhone) Safari' } }, person);
+    await handler({ method: 'GET', query: { token: TOKEN }, headers: { 'user-agent': IPHONE } }, person);
     assert.equal(person.statusCode, 200);
     assert.match(person.body, /Marina sunset/);
+    assert.match(person.body, /id="join" href="https:\/\/apps\.apple\.com\//, 'platform read from the user agent');
   });
   assert.deepEqual(sources, ['link_preview', 'web']);
 });
