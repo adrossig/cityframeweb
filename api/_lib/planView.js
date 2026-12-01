@@ -25,8 +25,9 @@ const IOS_STORE_URL = 'https://apps.apple.com/app/id6792087013';
 const ANDROID_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.aequinovare.cityframe';
 const SHARE_IMAGE = SITE_ORIGIN + '/assets/share-shoot-day-v1.jpg';
-const FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap';
+// Inter, self-hosted from the app's own font files; base.css declares all weights.
+const FONT_FILE = '/assets/fonts/inter-600-cdff2493.woff2';
+const STYLESHEET = '/base.css';
 
 /** Google Play link that records where the install came from. Never a token. */
 function playStoreUrl(medium) {
@@ -447,12 +448,10 @@ function head({ title, description, url }) {
     <meta property="og:image" content="${esc(SHARE_IMAGE)}" />
     ${url ? `<meta property="og:url" content="${esc(url)}" />` : ''}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#f5f6fc" />
     <link rel="icon" href="/assets/icon-cityframe-v2-64.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="${esc(FONTS_URL)}" />
-    <link rel="stylesheet" href="/site.css" />
+    <link rel="preload" href="${FONT_FILE}" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="${STYLESHEET}" />
   </head>`;
 }
 
@@ -531,8 +530,11 @@ function renderUnavailable(reason) {
 
 /** Plan data unavailable (network, timeout): still let the visitor join. */
 function renderFallback(token, platform = 'desktop') {
-  const title = 'Join this shoot plan on CityFrame';
-  const description = 'Open the plan in the CityFrame app to see the stops, times and crew.';
+  // The preview could not be loaded (timeout, network or server error). The
+  // plan may be fine, so the page offers a retry and the app, which loads the
+  // plan itself; it never claims the visitor can join from here.
+  const title = 'We couldn’t load this plan right now';
+  const description = 'Try again in a moment, or open it in the CityFrame app to see the stops, times and crew.';
   const html = page({
     title,
     description,
@@ -540,6 +542,7 @@ function renderFallback(token, platform = 'desktop') {
     centred: true,
     body: `<h1 class="plan-title">${esc(title)}</h1>
       <p class="muted">${esc(description)}</p>
+      <p><a class="retry" href="${esc(shareUrl(token))}">Try again</a></p>
       ${joinArea(token, platform, 'Open in CityFrame')}
       ${storeLinks()}`,
     script: joinScript(token)
@@ -560,7 +563,8 @@ module.exports = {
   IOS_STORE_URL,
   ANDROID_STORE_URL,
   SHARE_IMAGE,
-  FONTS_URL,
+  FONT_FILE,
+  STYLESHEET,
   playStoreUrl,
   platformOf,
   shareUrl,

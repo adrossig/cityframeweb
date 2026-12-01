@@ -12,10 +12,11 @@ builds.
 | Path                                     | Purpose                                                                                                                                                        |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `index.html`                             | Public landing page served at `/`. The sample plan and the day section inside it are generated: run `node scripts/build-demo.js` after changing the plan page renderer. |
-| `site.css`                               | The one stylesheet for every page (home, plan page, link page; legal pages add `legal.css`). Lives at the root, not in `assets/`, so it is revalidated on each visit. |
+| `base.css`, `home.css`                   | `base.css`: the app's tokens, Inter, buttons, badges, light bar, plan page and link page (every page loads it; legal pages add `legal.css`). `home.css`: the home page sections. Both live at the root, not in `assets/`, so they are revalidated on each visit. |
 | `assets/*`                               | Icons and the share image. Cached for a year as immutable: give a changed file a new name.                                                                      |
 | `api/_lib/planView.js`                   | Markup for the plan page and the home page demo. The underscore folder is not deployed as a function.                                                            |
 | `scripts/build-demo.js`                  | Writes the sample plan into `index.html`. `--check` fails if it is out of date. Not deployed.                                                                   |
+| `scripts/build-screens.js`               | Turns the simulator captures in `assets/app/raw/` into hashed AVIF/WebP files in `assets/app/`, fills the screenshot slots in `index.html` and writes store-listing exports to `store-exports/`. Needs macOS `sips` and `cwebp`. Not deployed. |
 | `/get`                                   | Redirect in `vercel.json` for the QR code: Android to Google Play, iPhone and iPad to the App Store, everyone else to `/`. Temporary redirects only.             |
 | `robots.txt`, `sitemap.xml`              | Search engine files. `/s/*` and `/j/*` are noindex by header, never disallowed, so chat previews still work.                                                      |
 | `.well-known/apple-app-site-association` | Lets iOS open `/s/*` and `/j/*` in the app (Universal Links). Must be served over HTTPS, as `application/json`, with **no redirect** and no `.json` extension. |
@@ -121,3 +122,8 @@ read it before (or without) installing.
    changing it, and note that Universal Links do not open the app when the URL
    is typed into Safari's address bar or opened from the same domain; test by
    tapping a link in Notes or Messages.
+
+## Fonts and analytics
+
+- **Inter** is self-hosted: `assets/fonts/inter-{400,500,600}-<hash>.woff2`, subset to Latin from the mobile app's own font files (SIL Open Font License 1.1). A size-adjusted Arial fallback keeps the text from moving when Inter loads.
+- **Vercel Web Analytics** (no cookies, no personal data) runs on the home, support, privacy and terms pages only. The shared plan (`/j/:token`) and spot (`/s/:id`) pages never load it, because their paths carry tokens and ids. Store-button clicks are sent as `store_clicked` events. Turn Web Analytics on in the Vercel project settings for the script to report.

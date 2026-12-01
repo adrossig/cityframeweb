@@ -190,11 +190,55 @@ test('dead links reveal nothing and use 404 / 410', () => {
   }
 });
 
-test('an unreachable backend falls back to a plain join screen', () => {
+test('an unreachable backend says so, offers a retry and the app, and never offers to join', () => {
   const { status, html } = buildPage(TOKEN, { ok: false }, NOW, 'ios');
   assert.equal(status, 200);
-  assert.match(html, /Join this shoot plan on CityFrame/);
-  assert.match(html, /id="join" href="https:\/\/apps\.apple\.com\/app\/id6792087013"/);
+  assert.match(html, /We couldn’t load this plan right now/);
+  assert.match(html, /<a class="retry" href="https:\/\/[^"]+\/j\/abcdefghijklmnopqrstuv__">Try again<\/a>/);
+  // The store link keeps its clipboard hand-off hook, but its label opens the app.
+  assert.match(html, /id="join" href="https:\/\/apps\.apple\.com\/app\/id6792087013"[^>]*>Open in CityFrame</);
+  const title = html.match(/<h1[^>]*>([^<]+)<\/h1>/)[1];
+  assert.doesNotMatch(title, /join/i);
+  assert.doesNotMatch(html, />Join [^<]*crew</);
+});
+
+test('every page state uses the light theme, self-hosted Inter and no Google Fonts', () => {
+  const pages = [
+    render(okPreview()),
+    render(okPreview({ can_join: false })),
+    buildPage(TOKEN, { ok: true, data: { status: 'expired' } }, NOW),
+    buildPage(TOKEN, { ok: false }, NOW, 'desktop')
+  ];
+  for (const { html } of pages) {
+    assert.match(html, /<meta name="theme-color" content="#f5f6fc" \/>/);
+    assert.match(html, /<link rel="stylesheet" href="\/base\.css" \/>/);
+    assert.match(html, /\/assets\/fonts\/inter-600-[0-9a-f]{8}\.woff2/);
+    assert.doesNotMatch(html, /fonts\.googleapis|Bricolage|Instrument|site\.css|insights/);
+  }
+});
+
+test('every class the plan page renders has a style in base.css', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'base.css'), 'utf8');
+  const states = [
+    render(okPreview(), 'ios'),
+    render(okPreview(), 'android'),
+    render(okPreview(), 'desktop'),
+    render(okPreview({ can_join: false })),
+    render(okPreview({ plan: { ...okPreview().plan, status: 'cancelled' } })),
+    render(okPreview({ plan: { ...okPreview().plan, scheduled_for: null }, stops: [], light: null })),
+    buildPage(TOKEN, { ok: true, data: { status: 'revoked' } }, NOW),
+    buildPage(TOKEN, { ok: false }, NOW, 'desktop')
+  ];
+  const classes = new Set();
+  for (const { html } of states) {
+    for (const [, list] of html.matchAll(/class="([^"]+)"/g)) list.split(/\s+/).forEach(c => classes.add(c));
+  }
+  // Structural hooks styled through a parent, never on their own.
+  const structural = new Set(['stop-body', 'center']);
+  for (const name of classes) {
+    if (structural.has(name)) continue;
+    assert.match(css, new RegExp('\\.' + name.replace(/[-]/g, '\\-') + '\\b'), 'no style for .' + name);
+  }
 });
 
 // ---------------------------------------------------------------------------

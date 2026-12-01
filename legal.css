@@ -1,11 +1,11 @@
 /* ============================================================
    CityFrame — legal and help pages (privacy, terms, support).
-   Loaded after /site.css, which holds the tokens, base type,
+   Loaded after /base.css, which holds the tokens, base type,
    brand mark, skip link and container. Only document layout
    lives here.
    ============================================================ */
 :root {
-  --line-strong: rgba(244, 241, 234, 0.28);
+  --line-strong: #b8c0dc;
   --measure: 68ch;
 }
 
@@ -14,7 +14,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11, 11, 12, 0.82);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(14px) saturate(1.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid var(--line);
@@ -32,14 +32,14 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--muted);
+  color: var(--ink-2);
   font-size: 15px;
   text-decoration: none;
 }
 
 .back-link:hover,
 .back-link:focus-visible {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 /* ---------- Document ---------- */
@@ -54,7 +54,7 @@
 
 .eyebrow {
   margin: 0 0 16px;
-  color: var(--sun);
+  color: var(--accent-text);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -66,12 +66,12 @@
   font-size: clamp(40px, 6vw, 64px);
   line-height: 0.98;
   letter-spacing: -0.035em;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* The headings' second word, kept as markup from the old design. */
 .serif {
-  color: var(--sun);
+  color: var(--ink-2);
 }
 
 .legal-meta {
@@ -79,13 +79,13 @@
   flex-wrap: wrap;
   gap: 8px 24px;
   margin: 24px 0 0;
-  color: var(--muted);
+  color: var(--ink-3);
   font-size: 15px;
 }
 
 .lede {
   margin: 24px 0 0;
-  color: var(--muted);
+  color: var(--ink-2);
   font-size: clamp(17px, 1.5vw, 19px);
   line-height: 1.6;
   text-wrap: pretty;
@@ -114,14 +114,14 @@
 .toc {
   padding: 24px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--ink-raise);
+  border-radius: var(--r-card);
+  background: var(--surface);
 }
 
 .toc h2 {
   margin: 0 0 12px;
-  color: var(--muted);
-  font-family: var(--text);
+  color: var(--ink-3);
+  font-family: var(--font);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -147,7 +147,7 @@
   display: flex;
   gap: 12px;
   padding: 4px 0;
-  color: var(--muted);
+  color: var(--ink-2);
   line-height: 1.35;
   text-decoration: none;
 }
@@ -155,13 +155,13 @@
 .toc a::before {
   content: counter(toc);
   flex: none;
-  color: var(--sun);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 
 .toc a:hover,
 .toc a:focus-visible {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .prose {
@@ -189,7 +189,7 @@
 
 .prose h2::before {
   content: counter(section) ". ";
-  color: var(--sun);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -201,7 +201,7 @@
 
 .prose p,
 .prose li {
-  color: rgba(244, 241, 234, 0.8);
+  color: var(--ink-2);
   text-wrap: pretty;
 }
 
@@ -217,31 +217,31 @@
 }
 
 .prose li::marker {
-  color: var(--muted);
+  color: var(--ink-3);
 }
 
 .prose strong {
-  color: var(--paper);
+  color: var(--ink);
   font-weight: 600;
 }
 
 .prose a {
-  color: var(--paper);
+  color: var(--accent-text);
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
 }
 
 .prose a:hover,
 .prose a:focus-visible {
-  text-decoration-color: var(--sun);
+  text-decoration-color: var(--accent-text);
 }
 
 code {
   padding: 2px 5px;
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: var(--ink-raise-2);
-  color: var(--paper);
+  background: var(--surface-2);
+  color: var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.875em;
   word-break: break-word;
@@ -251,8 +251,8 @@ code {
   margin: 0 0 16px;
   padding: 24px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--ink-raise);
+  border-radius: var(--r-card);
+  background: var(--surface);
 }
 
 .callout p:last-child,
@@ -263,10 +263,10 @@ code {
 /* Placeholder that must be replaced before publishing. */
 .todo {
   padding: 0 3px;
-  border-bottom: 1px dashed var(--coral);
+  border-bottom: 1px dashed var(--danger-text);
   border-radius: 3px;
-  background: rgba(240, 122, 98, 0.16);
-  color: var(--paper);
+  background: var(--danger-bg);
+  color: var(--ink);
 }
 
 /* ---------- Table ---------- */
@@ -274,7 +274,8 @@ code {
   margin: 0 0 16px;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--r-tile);
+  background: var(--surface);
 }
 
 table {
@@ -293,13 +294,13 @@ td {
 }
 
 thead th {
-  background: var(--ink-raise);
+  background: var(--ground);
   font-weight: 600;
   white-space: nowrap;
 }
 
 tbody td {
-  color: rgba(244, 241, 234, 0.8);
+  color: var(--ink-2);
 }
 
 tbody tr:last-child td {
@@ -310,7 +311,7 @@ tbody tr:last-child td {
 footer {
   padding-block: 48px;
   border-top: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--ink-3);
   font-size: 15px;
 }
 
@@ -332,11 +333,11 @@ footer {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--muted);
+  color: var(--ink-2);
   text-decoration: none;
 }
 
 .footer-links a:hover,
 .footer-links a:focus-visible {
-  color: var(--paper);
+  color: var(--ink);
 }

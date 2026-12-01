@@ -16,59 +16,61 @@ const INDEX = path.join(__dirname, '..', 'index.html');
 // Fixed so the date label never gains a year when the script is re-run later.
 const NOW = new Date('2026-11-29T12:00:00Z');
 
-// An invented plan. Light times are what the backend computes for Singapore on
-// 6 December 2026 (same values as the plan page tests).
+// An invented plan in San Miguel de Allende, where every spot carries the
+// owner's own photos (the screenshots use the same plan). Light times are what
+// the backend's lightFor() computes for 19 December 2026 (suncalc, local noon),
+// rounded to the minute. Refresh them from the demo plan's preview response if
+// the date moves.
 const SAMPLE_PLAN = {
   status: 'ok',
   can_join: true,
   plan: {
-    title: 'Marina sunset',
+    title: 'San Miguel golden hour',
     status: 'scheduled',
-    scheduled_for: '2026-12-05T16:00:00Z',
-    notes: 'Meet at Bayfront exit B. Bring the 35mm.'
+    scheduled_for: '2026-12-19T22:00:00Z',
+    notes: 'Meet at the Jardín. Bring the 35mm.'
   },
   owner: { display_name: 'Lena', avatar_url: null },
   crew_count: 3,
-  timezone: 'Asia/Singapore',
+  timezone: 'America/Mexico_City',
   light: {
-    date: '2026-12-06',
-    timezone: 'Asia/Singapore',
-    sunrise: '2026-12-05T22:57:00Z',
-    golden_morning_end: '2026-12-05T23:24:00Z',
-    golden_evening_start: '2026-12-06T10:35:00Z',
-    sunset: '2026-12-06T11:03:00Z'
+    date: '2026-12-19',
+    timezone: 'America/Mexico_City',
+    sunrise: '2026-12-19T13:14:00Z',
+    golden_morning_end: '2026-12-19T13:47:00Z',
+    golden_evening_start: '2026-12-19T23:33:00Z',
+    sunset: '2026-12-20T00:06:00Z'
   },
   stops: [
     {
-      name: 'Marina Barrage',
-      address: '8 Marina Gardens Drive',
-      city: 'Singapore',
-      timezone: 'Asia/Singapore',
-      scheduled_at: '2026-12-05T23:00:00Z',
-      notes: 'Skyline from the roof garden'
+      name: 'Calle Aldama',
+      address: 'Calle Aldama',
+      city: 'San Miguel de Allende',
+      timezone: 'America/Mexico_City',
+      scheduled_at: '2026-12-19T22:50:00Z',
+      notes: 'Warm walls in the low sun'
     },
     {
-      name: 'Helix Bridge',
-      address: 'Bayfront Avenue',
-      city: 'Singapore',
-      timezone: 'Asia/Singapore',
-      scheduled_at: '2026-12-06T10:40:00Z',
-      notes: 'Sun behind the towers'
+      name: 'Calle de Jesús',
+      address: 'Calle de Jesús',
+      city: 'San Miguel de Allende',
+      timezone: 'America/Mexico_City',
+      scheduled_at: '2026-12-19T23:25:00Z',
+      notes: 'The Parroquia at the end of the street'
     },
     {
-      name: 'Merlion Park',
-      address: '1 Fullerton Road',
-      city: 'Singapore',
-      timezone: 'Asia/Singapore',
-      scheduled_at: '2026-12-06T11:15:00Z',
-      notes: 'City lights come on'
+      name: 'Jardín Principal',
+      address: 'Jardín Principal',
+      city: 'San Miguel de Allende',
+      timezone: 'America/Mexico_City',
+      scheduled_at: '2026-12-19T23:50:00Z',
+      notes: 'Golden light on the Parroquia'
     }
   ]
 };
 
 function demoBlock() {
-  return `<p class="demo-label">Sample plan, as your crew sees it</p>
-          <div class="demo planview" aria-label="Sample shared plan">
+  return `<div class="demo planview" aria-label="Sample plan, as the crew sees it in a browser">
       ${planContent(SAMPLE_PLAN, NOW, { demo: true })}
       <span class="button join-preview" aria-hidden="true">Join Lena’s crew</span>
           </div>`;

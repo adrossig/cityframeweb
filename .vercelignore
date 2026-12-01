@@ -2,3 +2,5 @@ tests
 docs
 scripts
 .github
+assets/app/raw
+store-exports
