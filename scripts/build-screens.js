@@ -38,10 +38,9 @@ const SCREENS = {
   },
   home: {
     alt: 'CityFrame Home: San Miguel de Allende with today’s golden hour and a row of spots.',
-    sizes: '240px',
-    // Stop just under the first row of photos: the rating row below reads
-    // "0.0" on every card until spots have ratings.
-    crop: 1530 / 2622
+    // The full screen, like the other steps. Captured from a build where an
+    // unrated spot shows no "0.0" under its card.
+    sizes: '240px'
   },
   sheet: {
     alt: 'Adding a spot to a shoot plan: arrival time and stop notes filled in.',
