@@ -2,8 +2,9 @@
 
 Everything CityFrame needs from the web: the public landing page plus the
 shared-link fallback that opens spots and shoot plan invites in the app.
-Deployed on Vercel. The site's own domain is `cityframeapp.com` (canonical,
-Open Graph, sitemap). `cityframe-eight.vercel.app` keeps serving the same
+Deployed on Vercel. The site's own address is `https://www.cityframeapp.com`
+(canonical, Open Graph, sitemap); Vercel redirects `cityframeapp.com` to it, so
+keep the two in step if that setting changes. `cityframe-eight.vercel.app` keeps serving the same
 deployment because it is the `SHARE_LINK_DOMAIN` and `AUTH_REDIRECT_DOMAIN`
 baked into every shipped build: invite links (`/j`, `/s`) and the association
 files stay on it, with no redirect. Moving invite links to `cityframeapp.com`
@@ -75,7 +76,7 @@ read it before (or without) installing.
   `assets/share-shoot-day-v1.jpg`.
 - **Origins.** `SHARE_ORIGIN` (invite links) stays `cityframe-eight.vercel.app`
   because shipped builds use it. `SITE_ORIGIN` (canonical and share images)
-  is `cityframeapp.com`, and follows the deployment URL on previews.
+  is `https://www.cityframeapp.com`, and follows the deployment URL on previews.
 - **Metrics.** Each render logs a row in `shoot_plan_link_views` with source
   `web` (a person) or `link_preview` (a chat app fetching the card; detected by
   user agent). A HEAD request logs nothing.

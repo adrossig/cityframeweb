@@ -19,7 +19,7 @@ const SITE_ORIGIN =
   process.env.SITE_ORIGIN ||
   (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
     ? 'https://' + process.env.VERCEL_URL
-    : 'https://cityframeapp.com');
+    : 'https://www.cityframeapp.com');
 
 const APP_SCHEME = 'com.aequinovare.cityframe';
 const IOS_STORE_URL = 'https://apps.apple.com/app/id6792087013';

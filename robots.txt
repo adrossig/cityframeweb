@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cityframeapp.com/sitemap.xml
+Sitemap: https://www.cityframeapp.com/sitemap.xml
