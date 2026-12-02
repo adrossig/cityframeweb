@@ -13,12 +13,13 @@
 // invite links must keep using it even when the website moves to a new domain.
 const SHARE_ORIGIN = 'https://cityframe-eight.vercel.app';
 
-// Canonical URLs and share images. Move this one when a domain is bought.
+// Canonical URLs and share images: the site's own domain, bought 2026-12-02.
+// The static pages, sitemap.xml and robots.txt spell it out too.
 const SITE_ORIGIN =
   process.env.SITE_ORIGIN ||
   (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
     ? 'https://' + process.env.VERCEL_URL
-    : SHARE_ORIGIN);
+    : 'https://www.cityframeapp.com');
 
 const APP_SCHEME = 'com.aequinovare.cityframe';
 const IOS_STORE_URL = 'https://apps.apple.com/app/id6792087013';

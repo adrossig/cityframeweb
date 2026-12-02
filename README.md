@@ -2,12 +2,14 @@
 
 Everything CityFrame needs from the web: the public landing page plus the
 shared-link fallback that opens spots and shoot plan invites in the app.
-Deployed on Vercel at `cityframe-eight.vercel.app`, which is the
-`SHARE_LINK_DOMAIN` and `AUTH_REDIRECT_DOMAIN` baked into every shipped build.
-The app, the association files and the host all have to agree, so moving to
-another domain (for example `cityframe.io`, which has no DNS today) means a new
-store build with the new domain *and* keeping this one serving for installed
-builds.
+Deployed on Vercel. The site's own address is `https://www.cityframeapp.com`
+(canonical, Open Graph, sitemap); Vercel redirects `cityframeapp.com` to it, so
+keep the two in step if that setting changes. `cityframe-eight.vercel.app` keeps serving the same
+deployment because it is the `SHARE_LINK_DOMAIN` and `AUTH_REDIRECT_DOMAIN`
+baked into every shipped build: invite links (`/j`, `/s`) and the association
+files stay on it, with no redirect. Moving invite links to `cityframeapp.com`
+needs a store build that lists the new domain in its associated domains and
+intent filters, and the old host has to keep serving for installed builds.
 
 | Path                                     | Purpose                                                                                                                                                        |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -74,7 +76,7 @@ read it before (or without) installing.
   `assets/share-shoot-day-v1.jpg`.
 - **Origins.** `SHARE_ORIGIN` (invite links) stays `cityframe-eight.vercel.app`
   because shipped builds use it. `SITE_ORIGIN` (canonical and share images)
-  can move to a new domain, and follows the deployment URL on previews.
+  is `https://www.cityframeapp.com`, and follows the deployment URL on previews.
 - **Metrics.** Each render logs a row in `shoot_plan_link_views` with source
   `web` (a person) or `link_preview` (a chat app fetching the card; detected by
   user agent). A HEAD request logs nothing.

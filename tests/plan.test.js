@@ -91,6 +91,8 @@ test('spot photos are never shown, on the page or in the link preview', () => {
   assert.ok(!html.includes('cdn.example'), 'no stop photo');
   assert.ok(html.includes('<meta property="og:image" content="' + SHARE_IMAGE + '" />'));
   assert.doesNotMatch(SHARE_IMAGE, /cityframe-hero/);
+  // The image comes from the site domain; the invite link itself keeps the frozen host.
+  assert.equal(SHARE_IMAGE, 'https://www.cityframeapp.com/assets/share-shoot-day-v2.jpg');
 });
 
 test('on an iPhone, Join is a link to the App Store and the app opens second', () => {
