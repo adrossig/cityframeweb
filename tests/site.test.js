@@ -159,7 +159,22 @@ test('store links point at the real listings and never carry a token', () => {
 test('robots.txt does not block shared links, so chat previews keep working', () => {
   const robots = read('robots.txt');
   assert.doesNotMatch(robots, /Disallow:\s*\/(j|s)\b/);
-  assert.match(robots, /Sitemap: https:\/\/cityframe-eight\.vercel\.app\/sitemap\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/cityframeapp\.com\/sitemap\.xml/);
+});
+
+test('the pages name the site domain, never the frozen invite host', () => {
+  // cityframe-eight.vercel.app stays only for invite links (/j, /s) and the
+  // association files, because shipped app builds have it baked in.
+  for (const page of PAGES) {
+    const html = read(page);
+    for (const [, url] of html.matchAll(/(?:rel="canonical" href|property="og:(?:url|image)" content)="([^"]+)"/g)) {
+      assert.ok(url.startsWith('https://cityframeapp.com/'), page + ': ' + url);
+    }
+    assert.ok(!html.includes('https://cityframe-eight.vercel.app'), page);
+  }
+  for (const [, url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    assert.ok(url.startsWith('https://cityframeapp.com/'), url);
+  }
 });
 
 test('the sitemap lists pages that exist', () => {

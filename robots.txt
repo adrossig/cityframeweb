@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cityframe-eight.vercel.app/sitemap.xml
+Sitemap: https://cityframeapp.com/sitemap.xml
